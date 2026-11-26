@@ -185,23 +185,28 @@ export function ProductEnquiryModal({
               </div>
             </div>
 
-            {/* Complete Product Description */}
-            <div className='bg-white p-3.5 rounded-lg border border-border-subtle'>
-              <h4 className='text-2xs font-heading font-bold text-slate-400 uppercase tracking-wider mb-1'>
-                Product Description &amp; Commercial Scope:
-              </h4>
-              <p
-                id='modal-product-description'
-                className='text-xs sm:text-sm text-slate-body leading-relaxed'
-              >
-                {product.shortDescription}
-              </p>
+            {/* Complete Product Description & Wholesale Specifications */}
+            <div className='bg-white p-4 rounded-xl border border-border-subtle space-y-3 shadow-2xs'>
+              <div>
+                <h4 className='text-xs font-heading font-extrabold text-slate-dark uppercase tracking-wider mb-1.5 flex items-center gap-2'>
+                  <span className='w-2 h-2 rounded-full bg-brand-red' aria-hidden='true' />
+                  Product Description &amp; Commercial Scope:
+                </h4>
+                <p
+                  id='modal-product-description'
+                  className='text-xs sm:text-sm text-slate-body leading-relaxed'
+                >
+                  {product.shortDescription}
+                </p>
+              </div>
+
               {product.packagingNote && (
-                <div className='flex items-center gap-2 mt-2.5 pt-2.5 border-t border-border-subtle text-2xs sm:text-xs text-muted-gray'>
-                  <PackageCheck className='w-4 h-4 text-brand-red shrink-0' aria-hidden='true' />
-                  <span>
-                    <strong className='text-slate-dark'>Packaging &amp; Dispatch:</strong> {product.packagingNote}
-                  </span>
+                <div className='flex items-start gap-2 pt-3 border-t border-border-subtle text-xs text-slate-dark bg-slate-50/80 p-2.5 rounded-lg'>
+                  <PackageCheck className='w-4 h-4 text-brand-red shrink-0 mt-0.5' aria-hidden='true' />
+                  <div className='flex-1 leading-snug'>
+                    <strong className='font-heading font-bold text-slate-dark'>Packaging &amp; Wholesale Dispatch:</strong>{' '}
+                    <span className='text-slate-body'>{product.packagingNote}</span>
+                  </div>
                 </div>
               )}
             </div>
@@ -244,14 +249,39 @@ export function ProductEnquiryModal({
             </div>
           )}
 
-          {/* Quantity Field (Required with validation) */}
+          {/* Quantity Field (Required with validation & quick-select presets) */}
           <div>
-            <label
-              htmlFor='enquiry-quantity'
-              className='block text-xs font-heading font-bold text-slate-dark mb-1'
-            >
-              Estimated Quantity (Units, Jerrycans, or Cartons) <span className='text-brand-red'>*</span>
-            </label>
+            <div className='flex items-center justify-between mb-1.5'>
+              <label
+                htmlFor='enquiry-quantity'
+                className='text-xs font-heading font-bold text-slate-dark'
+              >
+                Estimated Quantity (Units, Jerrycans, or Cartons) <span className='text-brand-red'>*</span>
+              </label>
+              <span className='text-2xs text-muted-gray'>Quick presets:</span>
+            </div>
+
+            {/* Quick Presets */}
+            <div className='flex items-center gap-1.5 mb-2 overflow-x-auto pb-1'>
+              {['25', '50', '100', '250', '500', '1000'].map((presetQty) => (
+                <button
+                  key={presetQty}
+                  type='button'
+                  onClick={() => {
+                    setQuantity(presetQty);
+                    if (error) setError(null);
+                  }}
+                  className={`px-2.5 py-1 text-2xs font-bold rounded-md border transition-all cursor-pointer ${
+                    quantity === presetQty
+                      ? 'bg-slate-dark text-white border-slate-dark'
+                      : 'bg-white hover:bg-slate-100 text-slate-body border-border-subtle'
+                  }`}
+                >
+                  {presetQty}
+                </button>
+              ))}
+            </div>
+
             <input
               ref={quantityInputRef}
               id='enquiry-quantity'
