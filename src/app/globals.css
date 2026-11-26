@@ -156,3 +156,20 @@ body {
   font-family: var(--font-body);
   overflow-x: hidden;
 }
+
+/* Product Search Input: Pure white background override for browser autofill & autocomplete */
+#product-catalog-search:-webkit-autofill,
+#product-catalog-search:-webkit-autofill:hover,
+#product-catalog-search:-webkit-autofill:focus,
+#product-catalog-search:-webkit-autofill:active,
+#product-catalog-search:autofill,
+#product-catalog-search:autofill:hover,
+#product-catalog-search:autofill:focus,
+#product-catalog-search:autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #0F172A !important;
+  caret-color: #0F172A !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+  background-color: #ffffff !important;
+}
