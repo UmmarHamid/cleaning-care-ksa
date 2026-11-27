@@ -105,7 +105,7 @@ export function ProductDetailsModal({
         <div className='w-full md:w-5/12 bg-studio-gray p-6 sm:p-8 flex items-center justify-center shrink-0 relative min-h-[220px] md:min-h-[360px] border-b md:border-b-0 md:border-r border-border-subtle'>
           <Image
             src={product.image}
-            alt={`${product.name} — Cleaning Care Trading Co.`}
+            alt={product.imageAlt || `${product.name} — Cleaning Care Trading Co.`}
             width={320}
             height={240}
             className='w-full max-w-[260px] h-auto object-contain'

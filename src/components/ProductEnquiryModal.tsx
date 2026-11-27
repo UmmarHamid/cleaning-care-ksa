@@ -161,7 +161,7 @@ export function ProductEnquiryModal({
               <div className='w-20 h-20 rounded-xl bg-studio-gray p-2 shrink-0 flex items-center justify-center overflow-hidden border border-border-subtle'>
                 <Image
                   src={product.image}
-                  alt={product.name}
+                  alt={product.imageAlt || product.name}
                   width={80}
                   height={80}
                   className='object-contain w-full h-full'
