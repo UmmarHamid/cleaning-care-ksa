@@ -172,7 +172,7 @@ export function Header() {
 
       {/* Main Navigation Bar */}
       <div className='w-full bg-white/95 backdrop-blur-md border-b border-border-subtle relative'>
-        <div className={`${SECTION_SPACING.container} min-h-[84px] sm:min-h-[92px] flex items-center justify-between gap-6`}>
+        <div className={`${SECTION_SPACING.container} min-h-[96px] sm:min-h-[104px] py-1.5 flex items-center justify-between gap-6`}>
           <Link
             href='/'
             className='min-h-touch flex items-center shrink-0'
