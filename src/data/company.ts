@@ -107,8 +107,7 @@ export const COMPANY_DATA: CompanyData = {
   emailSales: 'sales@cleaningcaretradingco.com',
   emailInfo: 'info@cleaningcaretradingco.com',
   emailLegacy: 'cleaningcaretradingest@gmail.com',
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Riyadh%2C+Saudi+Arabia',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Riyadh%2C+Saudi+Arabia',
   googleMapsEmbedUrl:
     'https://maps.google.com/maps?q=Riyadh%2C%20Saudi%20Arabia&t=&z=12&ie=UTF8&iwloc=&output=embed',
 
@@ -254,7 +253,7 @@ export const COMPANY_DATA: CompanyData = {
       title: 'Retail Stores in Riyadh',
       description:
         'Well-stocked retail outlets serving walk-in customers, contractors and small businesses with a wide range of cleaning and hygiene supplies.',
-      image: '/assets/images/retail-market.webp',
+      image: '/assets/images/why-choose-us-warehouse-team.webp',
       imageAlt: 'Cleaning Care retail store in Riyadh',
       theme: 'white',
       features: [
