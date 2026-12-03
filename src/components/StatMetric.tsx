@@ -6,6 +6,7 @@ export interface StatMetricProps {
   metric: string;
   label: string;
   subtext?: string;
+  isText?: boolean;
   className?: string;
 }
 
@@ -17,6 +18,7 @@ export function StatMetric({
   metric,
   label,
   subtext,
+  isText = false,
   className = '',
 }: StatMetricProps) {
   return (
@@ -25,7 +27,10 @@ export function StatMetric({
     >
       <Icon className='text-brand-red w-10 h-10  shrink-0' aria-hidden='true' />
       <div className='flex flex-col justify-center leading-snug min-w-0'>
-        <strong className='font-heading font-extrabold text-2xl md:text-3xl text-slate-dark tracking-tight leading-none'>
+        <strong
+          className={`font-heading font-extrabold ${isText ? 'text-lg md:text-xl' : 'text-2xl md:text-3xl'
+            } text-slate-dark tracking-tight leading-none`}
+        >
           {metric}
         </strong>
         <span className='font-heading font-bold text-xs text-slate-dark leading-tight mt-1'>

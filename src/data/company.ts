@@ -125,15 +125,15 @@ export const COMPANY_DATA: CompanyData = {
       isText: false,
     },
     {
-      metric: '500+',
-      label: 'Bulk SKUs',
-      subtext: 'in Stock',
+      metric: '4+',
+      label: 'Product Divisions',
+      subtext: 'Best in class',
       isText: false,
     },
     {
-      metric: 'Fast',
-      label: 'Dispatch',
-      subtext: 'Across KSA',
+      metric: 'KSA',
+      label: 'Coverage',
+      subtext: 'All sectors',
       isText: true,
     },
   ],
@@ -267,6 +267,8 @@ export const COMPANY_DATA: CompanyData = {
   clients: [
     { name: 'AL BAWANI', arabic: 'البواني', colorClass: 'client-green' },
     { name: 'alfanar', arabic: 'الفنار', colorClass: 'client-blue' },
+    { name: 'SEP', arabic: 'شركة مصنع دار الأنظمة للوحات الكهربائية', colorClass: '' },
+
     {
       name: 'Hashem Contracting',
       arabic: 'شركة هاشم للمقاولات والتجارة المساهمة',

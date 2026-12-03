@@ -3,6 +3,8 @@ import './globals.css';
 import { COMPANY_DATA, SITE_URL } from '@/data/company';
 import { BRAND_COLORS } from '@/lib/tokens';
 import { JsonLd } from '@/components/JsonLd';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
 
 export const viewport: Viewport = {
   themeColor: BRAND_COLORS.charcoal,
@@ -89,11 +91,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en'>
+    <html lang='en' data-scroll-behavior='smooth'>
       <head>
         <JsonLd />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
