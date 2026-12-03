@@ -14,6 +14,7 @@ import {
   Package,
   Wrench,
   TrafficCone,
+  Armchair,
   ChevronDown,
   RotateCcw,
 } from 'lucide-react';
@@ -35,6 +36,7 @@ const CATEGORY_TABS: CategoryTabItem[] = [
   { id: 'hygiene-disposables', label: 'Hygiene & Disposable Products', icon: Package },
   { id: 'cleaning-equipment-tools', label: 'Cleaning Equipment & Tools', icon: Wrench },
   { id: 'safety-products', label: 'Safety Products', icon: TrafficCone },
+  { id: 'furniture', label: 'Furniture', icon: Armchair },
 ];
 
 export function ProductCatalog() {
@@ -186,11 +188,11 @@ export function ProductCatalog() {
   return (
     <div id='products-catalog' className='py-8 bg-page-bg scroll-mt-24'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-        {/* Five Category Cards Row matching reference mockup */}
+        {/* Category Cards Row */}
         <div
           role='tablist'
           aria-label='Product categories'
-          className='grid grid-cols-2 min-[540px]:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8'
+          className='grid grid-cols-2 min-[540px]:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-8'
         >
           {CATEGORY_TABS.map((tab) => {
             const isSelected = selectedCategory === tab.id;
@@ -344,7 +346,7 @@ export function ProductCatalog() {
 
         {/* Product Grid / Empty State */}
         {totalProducts > 0 ? (
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 xl:gap-6 mb-12'>
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 xl:gap-6 mb-12'>
             {currentProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} priority={index < 4} />
             ))}

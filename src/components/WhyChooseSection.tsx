@@ -1,19 +1,20 @@
-import React from "react";
-import Image from "next/image";
-import { COMPANY_DATA } from "@/data/company";
-import { SECTION_SPACING } from "@/lib/tokens";
-import { Factory, Truck, Tag, CreditCard, Layers, ShieldCheck, type LucideIcon } from "lucide-react";
-import { SpotlightCard } from "@/components/motion/SpotlightCard";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-
-const STRENGTH_ICONS: LucideIcon[] = [
+import React from 'react';
+import Image from 'next/image';
+import { COMPANY_DATA } from '@/data/company';
+import { SECTION_SPACING } from '@/lib/tokens';
+import {
   Factory,
   Truck,
   Tag,
   CreditCard,
   Layers,
   ShieldCheck,
-];
+  type LucideIcon,
+} from 'lucide-react';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { SectionHeader } from '@/components/ui/SectionHeader';
+
+const STRENGTH_ICONS: LucideIcon[] = [Factory, Truck, Tag, CreditCard, Layers, ShieldCheck];
 
 export function WhyChooseSection() {
   const { strengths } = COMPANY_DATA;
@@ -77,21 +78,6 @@ export function WhyChooseSection() {
                 className='object-cover object-[center_30%]'
                 unoptimized
               />
-              <svg
-                className='hidden lg:block absolute left-0 top-0 bottom-0 w-[88px] h-full pointer-events-none z-10'
-                viewBox='0 0 100 500'
-                preserveAspectRatio='none'
-                aria-hidden='true'
-              >
-                <path d='M 0,0 L 48,0 C 8,150 20,320 95,500 L 0,500 Z' fill='#FFFFFF' />
-                <path
-                  className='stroke-brand-red'
-                  d='M 48,0 C 8,150 20,320 95,500'
-                  fill='none'
-                  strokeWidth='14'
-                  strokeLinecap='round'
-                />
-              </svg>
             </div>
           </SpotlightCard>
         </div>

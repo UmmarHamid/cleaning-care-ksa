@@ -58,7 +58,7 @@ Extracted from the official **Cleaning Care Trading Co.** emblem and optimized f
 
 Generate all 6 images using **Imagen 3** and convert to `.webp` inside `public/images/`. Keep main subjects centered in the middle 60% safe zone for mobile/tablet responsiveness.
 
-### A. `hero-section-banner.png` (Aspect Ratio: `16:9`)
+### A. `hero-section-banner.webp` (Aspect Ratio: `16:9`)
 
 > Architectural commercial photography of a spotless, modern high-bay industrial distribution warehouse in Riyadh, Saudi Arabia. Neatly organized heavy-duty steel pallet racking stacked with bulk 20-liter commercial cleaning chemical jerrycans, wrapped pallets of jumbo paper towel rolls, and rows of brand-new green and yellow 1100-liter four-wheeled HDPE waste containers in the foreground. Polished concrete floor reflecting warm golden-hour sunlight streaming from loading bay doors, crisp industrial aesthetics, shot on 24mm lens, f/8, sharp focus, editorial corporate photography, no text or watermarks.
 

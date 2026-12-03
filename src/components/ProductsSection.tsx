@@ -5,13 +5,7 @@ import { CATEGORIES, PRODUCTS } from '@/data/catalog';
 import { SECTION_SPACING } from '@/lib/tokens';
 import { buildCategoryUrl } from '@/lib/categories';
 import { buildWhatsAppQuoteUrl } from '@/lib/whatsapp';
-import {
-  ArrowRight,
-  Package,
-  SprayCan,
-  TrafficCone,
-  Truck,
-} from 'lucide-react';
+import { ArrowRight, Package, SprayCan, TrafficCone, Truck } from 'lucide-react';
 import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { BorderBeam } from '@/components/motion/BorderBeam';
 import { Button } from '@/components/ui/Button';
@@ -41,7 +35,7 @@ export function ProductsSection() {
         />
 
         {/* Categories Grid */}
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'>
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
           {CATEGORIES.map((cat) => (
             <SpotlightCard key={cat.id} className='h-full rounded-2xl'>
               <article className='group flex flex-col h-full rounded-2xl border border-border-subtle bg-white overflow-hidden shadow-subtle hover:shadow-md hover:-translate-y-1 hover:border-brand-red/40 transition-all duration-300 ease-out motion-reduce:transform-none'>

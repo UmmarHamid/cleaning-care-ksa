@@ -125,7 +125,7 @@ All layouts MUST be verified against these exact Tailwind breakpoints:
 ├── GEMINI.md                  # Root context file auto-read by Antigravity / Gemini
 ├── public/
 │   └── images/
-│       ├── hero-section-banner.png
+│       ├── hero-section-banner.webp
 │       ├── infra-hub.webp
 │       ├── cat-cleaning-materials.webp
 │       ├── cat-hygiene-disposables.webp
