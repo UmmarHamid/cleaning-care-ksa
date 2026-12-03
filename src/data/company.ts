@@ -253,7 +253,7 @@ export const COMPANY_DATA: CompanyData = {
       title: 'Retail Stores in Riyadh',
       description:
         'Well-stocked retail outlets serving walk-in customers, contractors and small businesses with a wide range of cleaning and hygiene supplies.',
-      image: '/assets/images/why-choose-us-warehouse-team.webp',
+      image: '/assets/images/retail-store.webp',
       imageAlt: 'Cleaning Care retail store in Riyadh',
       theme: 'white',
       features: [
