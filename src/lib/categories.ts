@@ -4,7 +4,8 @@ export type CategorySlug =
   | 'cleaning-materials'
   | 'hygiene-disposables'
   | 'cleaning-equipment-tools'
-  | 'safety-products';
+  | 'safety-products'
+  | 'furniture';
 
 /**
  * Canonical URL slugs specified in the design and technical requirements:
@@ -13,12 +14,14 @@ export type CategorySlug =
  * - Hygiene & Disposable Products: /products?category=hygiene-disposables
  * - Cleaning Equipment & Tools: /products?category=cleaning-equipment-tools
  * - Safety Products: /products?category=safety-products
+ * - Furniture: /products?category=furniture
  */
 export const CATEGORY_SLUG_MAP: Record<CategoryId, CategorySlug> = {
   'cleaning-materials': 'cleaning-materials',
   'hygiene-disposables': 'hygiene-disposables',
   'cleaning-equipment-tools': 'cleaning-equipment-tools',
   'safety-products': 'safety-products',
+  furniture: 'furniture',
 };
 
 export const SLUG_TO_CATEGORY_MAP: Record<string, CategoryId> = {
@@ -27,6 +30,7 @@ export const SLUG_TO_CATEGORY_MAP: Record<string, CategoryId> = {
   'hygiene-disposables': 'hygiene-disposables',
   'cleaning-equipment-tools': 'cleaning-equipment-tools',
   'safety-products': 'safety-products',
+  furniture: 'furniture',
 
   // Backward-compatible Aliases
   'plastic-drums-containers': 'hygiene-disposables',
