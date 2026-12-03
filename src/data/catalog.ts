@@ -422,168 +422,198 @@ export const DIVISIONS: DivisionCategory[] = [
       'Chairs, compact stools, and dining or utility tables',
       'Direct warehouse dispatch in Riyadh',
     ],
-    subCategories: [
-      {
-        id: 'starr-chair-without-arm',
-        name: 'Starr Chair Without Arm',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Starr Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A plastic chair with a simple backrest and an armless design, suitable for everyday seating.',
-        specifications: [],
-      },
-      {
-        id: 'star-bead-chair',
-        name: 'Star Bead Chair',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Star Bead Chair — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A plastic chair featuring a decorative slatted backrest and integrated armrests.',
-        specifications: [],
-      },
-      {
-        id: 'magic-chair',
-        name: 'Magic Chair',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Magic Chair — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A plastic seating option with a supportive backrest and armrests.',
-        specifications: [],
-      },
-      {
-        id: 'turkish-chair-without-arm',
-        name: 'Turkish Chair Without Arm',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Turkish Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'An armless plastic chair designed for practical everyday seating.',
-        specifications: [],
-      },
-      {
-        id: 'turkish-chair-in-one-hand',
-        name: 'Turkish Chair in One Hand',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Turkish Chair in One Hand — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A molded plastic chair designed for everyday general-purpose seating.',
-        specifications: [],
-      },
-      {
-        id: 'jewel-chair',
-        name: 'Jewel Chair',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Jewel Chair — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A plastic chair featuring a shaped backrest and integrated armrests.',
-        specifications: [],
-      },
-      {
-        id: 'stairwell-chair',
-        name: 'Stairwell Chair',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Stairwell Chair — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A compact plastic step-stool style seating product.',
-        specifications: [],
-      },
-      {
-        id: 'small-puffed-square-chair',
-        name: 'Small Puffed Square Chair',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Small Puffed Square Chair — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A compact square plastic stool-style seating option designed for everyday use.',
-        specifications: [],
-      },
-      {
-        id: 'small-square-chair-with-heart',
-        name: 'Small Square Chair with Heart',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Small Square Chair with Heart — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A compact square plastic chair featuring a decorative heart cutout detail for everyday seating.',
-        specifications: [],
-      },
-      {
-        id: 'square-central-chair',
-        name: 'Square Central Chair',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Square Central Chair — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A square-profile plastic seating stool designed for practical everyday use.',
-        specifications: [],
-      },
-      {
-        id: 'rectangular-garden-dining-table',
-        name: 'Rectangular Garden Dining Table',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Rectangular Garden Dining Table — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A rectangular table designed for garden and general-purpose use.',
-        specifications: [],
-      },
-      {
-        id: 'round-table',
-        name: 'Round Table',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Round Table — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A round table suitable for everyday indoor or outdoor use.',
-        specifications: [],
-      },
-      {
-        id: 'square-table',
-        name: 'Square Table',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Square Table — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A practical square table for general-purpose use.',
-        specifications: [],
-      },
-      {
-        id: 'classic-table',
-        name: 'Classic Table',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Classic Table — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A simple table design for everyday household or commercial use.',
-        specifications: [],
-      },
-      {
-        id: 'rattan-table',
-        name: 'Rattan Table',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Rattan Table — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A table featuring a rattan-style surface design.',
-        specifications: [],
-      },
-      {
-        id: 'rectangular-garden-table',
-        name: 'Rectangular Garden Table',
-        category: 'furniture',
-        image: '',
-        imageAlt: 'Rectangular Garden Table — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A rectangular table designed for outdoor and general-purpose use.',
-        specifications: [],
-      },
-    ],
+   subCategories: [
+  {
+    id: 'starr-chair-without-arm',
+    name: 'Star Chair Without Arm',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/star-chair-without-arm.png',
+    imageAlt: 'Star Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A plastic chair with a simple backrest and an armless design, suitable for everyday seating.',
+    specifications: [],
+  },
+  {
+    id: 'star-bead-chair',
+    name: 'Star Bead Chair',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/star-bead-chair.png',
+    imageAlt: 'Star Bead Chair — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A plastic chair featuring a decorative slatted backrest and integrated armrests.',
+    specifications: [],
+  },
+  {
+    id: 'magic-chair',
+    name: 'Magic Chair',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/magic-chair.png',
+    imageAlt: 'Magic Chair — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A plastic seating option with a supportive backrest and armrests.',
+    specifications: [],
+  },
+  {
+    id: 'turkish-chair-without-arm',
+    name: 'Turkish Chair Without Arm',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/turkish-chair-without-arm.png',
+    imageAlt: 'Turkish Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'An armless plastic chair designed for practical everyday seating.',
+    specifications: [],
+  },
+  {
+    id: 'turkish-chair-in-one-hand',
+    name: 'Turkish Chair with arm',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/turkish-chair-with-arm.png',
+    imageAlt: 'Turkish Chair with Arm — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A molded plastic chair designed for everyday general-purpose seating.',
+    specifications: [],
+  },
+  {
+    id: 'jewel-chair',
+    name: 'Jewel Chair',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/jewel-chair.png',
+    imageAlt: 'Jewel Chair — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A plastic chair featuring a shaped backrest and integrated armrests.',
+    specifications: [],
+  },
+  {
+    id: 'stairwell-chair',
+    name: 'Stairwell Chair',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/stairwell-chair.png',
+    imageAlt: 'Stairwell Chair — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A compact plastic step-stool style seating product.',
+    specifications: [],
+  },
+  {
+    id: 'small-puffed-square-chair',
+    name: 'Small Puffed Square Chair',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/small-puffed-square-chair.png',
+    imageAlt: 'Small Puffed Square Chair — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A compact square plastic stool-style seating option designed for everyday use.',
+    specifications: [],
+  },
+  {
+    id: 'small-square-chair-with-heart',
+    name: 'Small Square Chair with Heart',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/small-square-chair-with-heart.png',
+    imageAlt: 'Small Square Chair with Heart — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A compact square plastic chair featuring a decorative heart cutout detail for everyday seating.',
+    specifications: [],
+  },
+  {
+    id: 'square-central-chair',
+    name: 'Square Central Chair',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/square-central-chair.png',
+    imageAlt: 'Square Central Chair — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A square-profile plastic seating stool designed for practical everyday use.',
+    specifications: [],
+  },
+  {
+    id: 'rectangular-garden-dining-table',
+    name: 'Rectangular Garden Dining Table',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/rectangular-garden-dining-table.png',
+    imageAlt: 'Rectangular Garden Dining Table — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A rectangular table designed for garden and general-purpose use.',
+    specifications: [],
+  },
+  {
+    id: 'round-table',
+    name: 'Round Table',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/round-table.png',
+    imageAlt: 'Round Table — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A round table suitable for everyday indoor or outdoor use.',
+    specifications: [],
+  },
+  {
+    id: 'square-table',
+    name: 'Square Table',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/square-table.png',
+    imageAlt: 'Square Table — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A practical square table for general-purpose use.',
+    specifications: [],
+  },
+  {
+    id: 'classic-table',
+    name: 'Classic Table',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/classic-table.png',
+    imageAlt: 'Classic Table — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A simple table design for everyday household or commercial use.',
+    specifications: [],
+  },
+  {
+    id: 'rattan-table',
+    name: 'Rattan Table',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/rattan-table.png',
+    imageAlt: 'Rattan Table — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A table featuring a rattan-style surface design.',
+    specifications: [],
+  },
+  {
+    id: 'rectangular-garden-table',
+    name: 'Rectangular Garden Table',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/rectangular-garden-table.png',
+    imageAlt: 'Rectangular Garden Table — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A rectangular table designed for outdoor and general-purpose use.',
+    specifications: [],
+  },
+  {
+    id: 'blue-plastic-stool',
+    name: 'Blue Plastic Stool',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/blue-plastic-stool.png',
+    imageAlt: 'Blue Plastic Stool — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A durable blue plastic stool with a sturdy structure and practical design, suitable for everyday seating in homes, offices, and commercial spaces.',
+    specifications: [],
+  },
+  {
+    id: 'green-plastic-stool',
+    name: 'Green Plastic Stool',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/green-plastic-stool.png',
+    imageAlt: 'Green Plastic Stool — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A practical green plastic stool featuring a sturdy design for everyday seating in homes, workplaces, and commercial environments.',
+    specifications: [],
+  },
+  {
+    id: 'round-outdoor-garden-table',
+    name: 'Round Outdoor Garden Table',
+    category: 'furniture',
+    image: '/assets/images/furniture-images/round-outdoor-garden-table.png',
+    imageAlt: 'Round Outdoor Garden Table — Cleaning Care Trading Co. Wholesale KSA',
+    description:
+      'A round outdoor table with a spacious tabletop and supportive leg structure, suitable for gardens, patios, outdoor seating areas, and general-purpose use.',
+    specifications: [],
+  },
+],
   },
 ];
 
