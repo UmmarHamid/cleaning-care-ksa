@@ -5,7 +5,7 @@ import { CATEGORIES, PRODUCTS } from '@/data/catalog';
 import { SECTION_SPACING } from '@/lib/tokens';
 import { buildCategoryUrl } from '@/lib/categories';
 import { buildWhatsAppQuoteUrl } from '@/lib/whatsapp';
-import { ArrowRight, Package, SprayCan, TrafficCone, Truck } from 'lucide-react';
+import { Armchair, ArrowRight, Package, SprayCan, TrafficCone, Truck } from 'lucide-react';
 import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { BorderBeam } from '@/components/motion/BorderBeam';
 import { Button } from '@/components/ui/Button';
@@ -21,6 +21,9 @@ function CategoryIcon({ id }: { id: string }) {
   }
   if (id === 'cleaning-equipment-tools') {
     return <Truck className='w-6 h-6 text-brand-red shrink-0' aria-hidden='true' />;
+  }
+  if (id === 'furniture') {
+    return <Armchair className='w-6 h-6 text-brand-red shrink-0' aria-hidden='true' />;
   }
   return <TrafficCone className='w-6 h-6 text-brand-red shrink-0' aria-hidden='true' />;
 }
