@@ -11,16 +11,16 @@ export interface BrandLogoProps {
   priority?: boolean;
 }
 
-// Aspect ratio of the original vector logo is 2033 / 1833 ≈ 1.1091 (width / height)
-const ASPECT_RATIO = 2033 / 1833;
+// Aspect ratio of the vector logo is 400.5 / 404 ≈ 0.9913 (width / height)
+const ASPECT_RATIO = 400.5 / 403.99998;
 
 const SIZE_PRESETS: Record<Exclude<BrandLogoSize, 'custom'>, { height: number; width: number }> = {
-  header: { height: 76, width: 90 },
-  footer: { height: 80, width: 90 },
-  sm: { height: 44, width: 49 },
-  md: { height: 68, width: 75 },
-  lg: { height: 96, width: 106 },
-  xl: { height: 120, width: 133 },
+  header: { height: 92, width: 91 },
+  footer: { height: 112, width: 111 },
+  sm: { height: 44, width: 44 },
+  md: { height: 68, width: 67 },
+  lg: { height: 96, width: 95 },
+  xl: { height: 120, width: 119 },
 };
 
 export function BrandLogo({
@@ -45,7 +45,7 @@ export function BrandLogo({
       style={{
         height: `${resolvedHeight}px`,
         width: `${resolvedWidth}px`,
-        aspectRatio: '2033 / 1833',
+        aspectRatio: '400.5 / 404',
       }}
       aria-label='Cleaning Care Trading Co.'
     >
