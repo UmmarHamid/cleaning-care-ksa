@@ -7,7 +7,8 @@ export type CategoryId =
   | 'cleaning-materials'
   | 'hygiene-disposables'
   | 'cleaning-equipment-tools'
-  | 'safety-products';
+  | 'safety-products'
+  | 'furniture';
 
 export interface CategoryInfo {
   id: CategoryId;
@@ -53,8 +54,21 @@ export interface ProductItem {
 }
 
 /**
- * Official Client Product Range — Exactly 4 website categories and 26 official product families.
- * Source of Truth: Client-Approved Official Product Families
+ * Verified local fallback asset used whenever a category or product image path is empty/missing.
+ */
+export const FALLBACK_PRODUCT_IMAGE = '/assets/images/products/safety-cone.webp';
+
+/**
+ * Resolves a safe non-empty local image source for Next.js <Image>.
+ */
+export function resolveProductImageSrc(src?: string | null): string {
+  const trimmed = typeof src === 'string' ? src.trim() : '';
+  return trimmed.length > 0 ? trimmed : FALLBACK_PRODUCT_IMAGE;
+}
+
+/**
+ * Official Client Product Range — 5 website categories and 42 official product families.
+ * Source of Truth: Client-Approved Official Product Families & Furniture Catalogue
  */
 export const DIVISIONS: DivisionCategory[] = [
   {
@@ -397,12 +411,186 @@ export const DIVISIONS: DivisionCategory[] = [
       },
     ],
   },
+  {
+    id: 'furniture',
+    title: 'Furniture',
+    subtitle: 'Molded Plastic Chairs, Stools & Utility Tables',
+    shortDescription:
+      'A range of durable plastic chairs, tables, stools, and practical furniture solutions for commercial and everyday use.',
+    wholesaleHighlights: [
+      'Assorted indoor and outdoor seating and table options',
+      'Chairs, compact stools, and dining or utility tables',
+      'Direct warehouse dispatch in Riyadh',
+    ],
+    subCategories: [
+      {
+        id: 'starr-chair-without-arm',
+        name: 'Starr Chair Without Arm',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Starr Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A plastic chair with a simple backrest and an armless design, suitable for everyday seating.',
+        specifications: [],
+      },
+      {
+        id: 'star-bead-chair',
+        name: 'Star Bead Chair',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Star Bead Chair — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A plastic chair featuring a decorative slatted backrest and integrated armrests.',
+        specifications: [],
+      },
+      {
+        id: 'magic-chair',
+        name: 'Magic Chair',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Magic Chair — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A plastic seating option with a supportive backrest and armrests.',
+        specifications: [],
+      },
+      {
+        id: 'turkish-chair-without-arm',
+        name: 'Turkish Chair Without Arm',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Turkish Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'An armless plastic chair designed for practical everyday seating.',
+        specifications: [],
+      },
+      {
+        id: 'turkish-chair-in-one-hand',
+        name: 'Turkish Chair in One Hand',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Turkish Chair in One Hand — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A molded plastic chair designed for everyday general-purpose seating.',
+        specifications: [],
+      },
+      {
+        id: 'jewel-chair',
+        name: 'Jewel Chair',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Jewel Chair — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A plastic chair featuring a shaped backrest and integrated armrests.',
+        specifications: [],
+      },
+      {
+        id: 'stairwell-chair',
+        name: 'Stairwell Chair',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Stairwell Chair — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A compact plastic step-stool style seating product.',
+        specifications: [],
+      },
+      {
+        id: 'small-puffed-square-chair',
+        name: 'Small Puffed Square Chair',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Small Puffed Square Chair — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A compact square plastic stool-style seating option designed for everyday use.',
+        specifications: [],
+      },
+      {
+        id: 'small-square-chair-with-heart',
+        name: 'Small Square Chair with Heart',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Small Square Chair with Heart — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A compact square plastic chair featuring a decorative heart cutout detail for everyday seating.',
+        specifications: [],
+      },
+      {
+        id: 'square-central-chair',
+        name: 'Square Central Chair',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Square Central Chair — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A square-profile plastic seating stool designed for practical everyday use.',
+        specifications: [],
+      },
+      {
+        id: 'rectangular-garden-dining-table',
+        name: 'Rectangular Garden Dining Table',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Rectangular Garden Dining Table — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A rectangular table designed for garden and general-purpose use.',
+        specifications: [],
+      },
+      {
+        id: 'round-table',
+        name: 'Round Table',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Round Table — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A round table suitable for everyday indoor or outdoor use.',
+        specifications: [],
+      },
+      {
+        id: 'square-table',
+        name: 'Square Table',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Square Table — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A practical square table for general-purpose use.',
+        specifications: [],
+      },
+      {
+        id: 'classic-table',
+        name: 'Classic Table',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Classic Table — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A simple table design for everyday household or commercial use.',
+        specifications: [],
+      },
+      {
+        id: 'rattan-table',
+        name: 'Rattan Table',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Rattan Table — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A table featuring a rattan-style surface design.',
+        specifications: [],
+      },
+      {
+        id: 'rectangular-garden-table',
+        name: 'Rectangular Garden Table',
+        category: 'furniture',
+        image: '',
+        imageAlt: 'Rectangular Garden Table — Cleaning Care Trading Co. Wholesale KSA',
+        description:
+          'A rectangular table designed for outdoor and general-purpose use.',
+        specifications: [],
+      },
+    ],
+  },
 ];
 
 /**
  * Official division showcase hero images for homepage cards.
  */
-const DIVISION_HERO_IMAGES: Record<CategoryId, { image: string; imageAlt: string }> = {
+const DIVISION_HERO_IMAGES: Partial<Record<CategoryId, { image: string; imageAlt: string }>> = {
   'cleaning-materials': {
     image: '/assets/images/product-section-product-1.webp',
     imageAlt: 'Commercial cleaning chemical containers and industrial solutions',
@@ -428,23 +616,25 @@ const DIVISION_HERO_IMAGES: Record<CategoryId, { image: string; imageAlt: string
 export const CATEGORIES: CategoryInfo[] = DIVISIONS.map((div) => {
   const count = div.subCategories.length;
   const countLabel = count === 1 ? '1 Product Family' : `${count} Products`;
+  const hero = DIVISION_HERO_IMAGES[div.id];
   return {
     id: div.id,
     title: div.title,
     shortDescription: div.shortDescription,
-    image: DIVISION_HERO_IMAGES[div.id].image,
-    imageAlt: DIVISION_HERO_IMAGES[div.id].imageAlt,
+    image: div.id === 'furniture' ? (hero?.image ?? '') : resolveProductImageSrc(hero?.image),
+    imageAlt: hero?.imageAlt ?? div.title,
     itemCountLabel: countLabel,
   };
 });
 
 /**
- * Official client-approved displayed products list (26 items total).
+ * Official client-approved displayed products list (42 items total).
  * Strict adherence to the official product range:
  * - Category 1 (Cleaning Materials): 9 products
  * - Category 2 (Hygiene & Disposable Products): 7 product families (including Plastic Drums)
  * - Category 3 (Cleaning Equipment & Tools): 5 product families
  * - Category 4 (Safety Products): 5 product families
+ * - Category 5 (Furniture): 16 products (10 chairs, 6 tables)
  */
 export const PRODUCTS: ProductItem[] = DIVISIONS.flatMap((div) =>
   div.subCategories.map((sub) => ({
@@ -454,7 +644,7 @@ export const PRODUCTS: ProductItem[] = DIVISIONS.flatMap((div) =>
     description: sub.description,
     specifications: sub.specifications,
     packagingNote: sub.packagingNote,
-    image: sub.image,
+    image: sub.category === 'furniture' ? sub.image : resolveProductImageSrc(sub.image),
     imageAlt: sub.imageAlt,
     featured: sub.popular,
   })),

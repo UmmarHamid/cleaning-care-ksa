@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { ProductItem } from '@/data/catalog';
+import { ProductItem, resolveProductImageSrc } from '@/data/catalog';
 import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { buildProductBulkOrderUrl } from '@/lib/whatsapp';
@@ -12,21 +12,26 @@ interface ProductCardProps {
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const bulkOrderUrl = buildProductBulkOrderUrl(product.name);
+  const rawImage = typeof product.image === 'string' ? product.image.trim() : '';
+  const imageSrc =
+    product.category === 'furniture' ? rawImage : resolveProductImageSrc(rawImage);
 
   return (
     <SpotlightCard className='h-full rounded-2xl'>
       <article className='group flex flex-col h-full rounded-2xl border border-border-subtle bg-white overflow-hidden shadow-subtle hover:shadow-md hover:-translate-y-1 hover:border-brand-red/40 transition-all duration-300 ease-out motion-reduce:transform-none'>
         {/* Studio Image Container */}
         <div className='w-full aspect-[4/3] bg-studio-gray p-3 sm:p-4 flex items-center justify-center overflow-hidden relative shrink-0'>
-          <Image
-            src={product.image}
-            alt={product.imageAlt || `${product.name} — Cleaning Care Trading Co. Wholesale KSA`}
-            width={300}
-            height={225}
-            className='w-full h-full object-contain'
-            priority={priority}
-            unoptimized
-          />
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              alt={product.imageAlt || `${product.name} — Cleaning Care Trading Co. Wholesale KSA`}
+              width={300}
+              height={225}
+              className='w-full h-full object-contain'
+              priority={priority}
+              unoptimized
+            />
+          ) : null}
         </div>
 
         {/* Card Body */}

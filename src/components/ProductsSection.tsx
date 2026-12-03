@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CATEGORIES, PRODUCTS } from '@/data/catalog';
+import { CATEGORIES, PRODUCTS, resolveProductImageSrc } from '@/data/catalog';
 import { SECTION_SPACING } from '@/lib/tokens';
 import { buildCategoryUrl } from '@/lib/categories';
 import { buildWhatsAppQuoteUrl } from '@/lib/whatsapp';
@@ -32,6 +32,8 @@ function CategoryIcon({ id }: { id: string }) {
 }
 
 export function ProductsSection() {
+  const divisionCards = CATEGORIES.filter((cat) => cat.id !== 'furniture');
+
   return (
     <section id='products' className={`${SECTION_SPACING.y} bg-white`}>
       <div className={SECTION_SPACING.container}>
@@ -42,7 +44,7 @@ export function ProductsSection() {
 
         {/* Categories Grid */}
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'>
-          {CATEGORIES.map((cat) => (
+          {divisionCards.map((cat) => (
             <SpotlightCard key={cat.id} className='h-full rounded-2xl'>
               <article className='group flex flex-col h-full rounded-2xl border border-border-subtle bg-white overflow-hidden shadow-subtle hover:shadow-md hover:-translate-y-1 hover:border-brand-red/40 transition-all duration-300 ease-out motion-reduce:transform-none'>
                 <Link
@@ -50,7 +52,7 @@ export function ProductsSection() {
                   href={buildCategoryUrl(cat.id)}
                 >
                   <Image
-                    src={cat.image}
+                    src={resolveProductImageSrc(cat.image)}
                     alt={cat.imageAlt}
                     width={300}
                     height={210}
