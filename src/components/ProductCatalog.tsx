@@ -5,11 +5,14 @@ import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { PRODUCTS, CategoryId } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { Button } from '@/components/ui/Button';
-import { buildCategoryUrl, getCategoryFromSlug, isValidCategorySlug } from '@/lib/categories';
+import {
+  buildCategoryUrl,
+  getCategoryFromSlug,
+  isValidCategorySlug,
+} from '@/lib/categories';
 import {
   Search,
   X,
-  LayoutGrid,
   SprayCan,
   Package,
   Wrench,
@@ -25,18 +28,25 @@ const MIN_VISIBLE_COUNT = 1;
 const MAX_VISIBLE_COUNT = 100;
 
 interface CategoryTabItem {
-  id: CategoryId | 'all';
+  id: CategoryId;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 const CATEGORY_TABS: CategoryTabItem[] = [
-  { id: 'all', label: 'All Products', icon: LayoutGrid },
   { id: 'cleaning-materials', label: 'Cleaning Materials', icon: SprayCan },
-  { id: 'hygiene-disposables', label: 'Hygiene & Disposable Products', icon: Package },
-  { id: 'cleaning-equipment-tools', label: 'Cleaning Equipment & Tools', icon: Wrench },
+  {
+    id: 'hygiene-disposables',
+    label: 'Hygiene, Disposables & Packaging',
+    icon: Package,
+  },
+  {
+    id: 'cleaning-equipment-tools',
+    label: 'Cleaning Equipment & Tools',
+    icon: Wrench,
+  },
   { id: 'safety-products', label: 'Safety Products', icon: TrafficCone },
-  { id: 'furniture', label: 'Furniture', icon: Armchair },
+  { id: 'furniture', label: 'Furniture & Plastic Utility', icon: Armchair },
 ];
 
 export function ProductCatalog() {
@@ -45,15 +55,26 @@ export function ProductCatalog() {
   const searchParams = useSearchParams();
 
   const rawCategoryParam = searchParams.get('category');
-  const selectedCategory = useMemo(() => getCategoryFromSlug(rawCategoryParam), [rawCategoryParam]);
+  const selectedCategory = useMemo(
+    () => getCategoryFromSlug(rawCategoryParam),
+    [rawCategoryParam],
+  );
 
   const [searchInput, setSearchInput] = useState<string>('');
   const [appliedSearch, setAppliedSearch] = useState<string>('');
-  const [initialCount, setInitialCount] = useState<number>(DEFAULT_VISIBLE_COUNT);
-  const [visibleCount, setVisibleCount] = useState<number>(DEFAULT_VISIBLE_COUNT);
-  const [countInput, setCountInput] = useState<string>(String(DEFAULT_VISIBLE_COUNT));
+  const [initialCount, setInitialCount] = useState<number>(
+    DEFAULT_VISIBLE_COUNT,
+  );
+  const [visibleCount, setVisibleCount] = useState<number>(
+    DEFAULT_VISIBLE_COUNT,
+  );
+  const [countInput, setCountInput] = useState<string>(
+    String(DEFAULT_VISIBLE_COUNT),
+  );
 
-  const [prevCategory, setPrevCategory] = useState<CategoryId | 'all'>(selectedCategory);
+  const [prevCategory, setPrevCategory] = useState<CategoryId | 'all'>(
+    selectedCategory,
+  );
 
   // Synchronize invalid or empty category query parameter in URL (fallback to All Products)
   useEffect(() => {
@@ -84,6 +105,8 @@ export function ProductCatalog() {
   // Filter products by selected category and search query
   const filteredProducts = useMemo(() => {
     const query = appliedSearch.trim().toLowerCase();
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const descWordStartRegex = query ? new RegExp(`\\b${escapedQuery}`, 'i') : null;
 
     return PRODUCTS.filter((product) => {
       // 1. Category Filter
@@ -95,13 +118,10 @@ export function ProductCatalog() {
       if (!query) return true;
 
       const matchesName = product.name.toLowerCase().includes(query);
-      const matchesDesc = product.description.toLowerCase().includes(query);
-      const matchesPackaging = product.packagingNote?.toLowerCase().includes(query) ?? false;
-      const matchesSpecs = product.specifications.some((spec) =>
-        spec.toLowerCase().includes(query),
-      );
-
-      return matchesName || matchesDesc || matchesPackaging || matchesSpecs;
+      const matchesDesc = descWordStartRegex
+        ? descWordStartRegex.test(product.description)
+        : false;
+      return matchesName || matchesDesc;
     });
   }, [selectedCategory, appliedSearch]);
 
@@ -148,17 +168,20 @@ export function ProductCatalog() {
     }
   };
 
-  // Category Selection Handler
-  const handleSelectCategory = (categoryId: CategoryId | 'all') => {
+  // Category Toggle Handler (clicking active category clears the filter)
+  const handleSelectCategory = (categoryId: CategoryId) => {
     setVisibleCount(initialCount);
-    const targetUrl = buildCategoryUrl(categoryId);
+    const nextCategory = selectedCategory === categoryId ? 'all' : categoryId;
+    const targetUrl = buildCategoryUrl(nextCategory);
     router.push(targetUrl, { scroll: false });
   };
 
   // Search Submit Handler
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const inputEl = e.currentTarget.querySelector('input') as HTMLInputElement | null;
+    const inputEl = e.currentTarget.querySelector(
+      'input',
+    ) as HTMLInputElement | null;
     const query = inputEl ? inputEl.value : searchInput;
     setSearchInput(query);
     setAppliedSearch(query);
@@ -190,9 +213,9 @@ export function ProductCatalog() {
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         {/* Category Cards Row */}
         <div
-          role='tablist'
-          aria-label='Product categories'
-          className='grid grid-cols-2 min-[540px]:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-8'
+          role='group'
+          aria-label='Filter by product category'
+          className='grid grid-cols-2 min-[540px]:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8'
         >
           {CATEGORY_TABS.map((tab) => {
             const isSelected = selectedCategory === tab.id;
@@ -202,9 +225,8 @@ export function ProductCatalog() {
             return (
               <button
                 key={tab.id}
-                role='tab'
-                aria-selected={isSelected}
-                tabIndex={isSelected ? 0 : -1}
+                type='button'
+                aria-pressed={isSelected}
                 onClick={() => handleSelectCategory(tab.id)}
                 className={`group relative flex items-center gap-3 p-2 rounded-xl border text-left transition-all duration-200 cursor-pointer   h-full ${
                   isSelected
@@ -250,7 +272,8 @@ export function ProductCatalog() {
           <div className='flex flex-wrap items-baseline md:items-center gap-x-2.5 gap-y-1 shrink-0'>
             <span className='font-body text-xs sm:text-sm text-slate-500 whitespace-nowrap'>
               Showing {showingCount} of {totalProducts}{' '}
-              {CATEGORY_TABS.find((tab) => tab.id === selectedCategory)?.label || 'Products'}
+              {CATEGORY_TABS.find((tab) => tab.id === selectedCategory)
+                ?.label || 'Products'}
             </span>
           </div>
 
@@ -296,7 +319,10 @@ export function ProductCatalog() {
           {/* Right: Custom Visible Count (hidden on mobile) */}
           <div className='hidden md:flex items-center justify-end gap-2.5 sm:gap-3 shrink-0'>
             <div className='flex items-center gap-2 h-11 text-xs font-semibold text-slate-500 whitespace-nowrap'>
-              <label htmlFor='products-per-page-input' className='cursor-pointer text-slate-500'>
+              <label
+                htmlFor='products-per-page-input'
+                className='cursor-pointer text-slate-500'
+              >
                 Show:
               </label>
               <div className='relative h-11 flex items-center'>
@@ -314,7 +340,9 @@ export function ProductCatalog() {
                   aria-label='Number of products to show'
                 />
               </div>
-              <span className='text-xs font-semibold text-slate-500'>items</span>
+              <span className='text-xs font-semibold text-slate-500'>
+                items
+              </span>
             </div>
           </div>
         </div>
@@ -348,7 +376,11 @@ export function ProductCatalog() {
         {totalProducts > 0 ? (
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 xl:gap-6 mb-12'>
             {currentProducts.map((product, index) => (
-              <ProductCard key={product.id} product={product} priority={index < 4} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                priority={index < 4}
+              />
             ))}
           </div>
         ) : (
@@ -361,9 +393,9 @@ export function ProductCatalog() {
               No products found
             </h3>
             <p className='text-xs sm:text-sm text-muted-gray mb-6 leading-relaxed'>
-              No products matched &ldquo;{appliedSearch}&rdquo; in the selected category. Try
-              searching for general terms like &ldquo;cleaner&rdquo;, &ldquo;bag&rdquo;, or
-              &ldquo;drum&rdquo;.
+              No products matched &ldquo;{appliedSearch}&rdquo; in the selected
+              category. Try searching for general terms like
+              &ldquo;cleaner&rdquo;, &ldquo;bag&rdquo;, or &ldquo;drum&rdquo;.
             </p>
             <Button
               variant='primary'
