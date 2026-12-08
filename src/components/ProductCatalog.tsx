@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { PRODUCTS, CategoryId } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
@@ -20,7 +20,17 @@ import {
   Armchair,
   ChevronDown,
   RotateCcw,
+  ListFilter,
+  Check,
 } from 'lucide-react';
+
+type SortOption = 'default' | 'az' | 'za';
+
+const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: 'default', label: 'Default' },
+  { value: 'az', label: 'A - Z' },
+  { value: 'za', label: 'Z - A' },
+];
 
 const DEFAULT_VISIBLE_COUNT = 8;
 const SHOW_MORE_STEP = 8;
@@ -62,6 +72,35 @@ export function ProductCatalog() {
 
   const [searchInput, setSearchInput] = useState<string>('');
   const [appliedSearch, setAppliedSearch] = useState<string>('');
+  const [sortOrder, setSortOrder] = useState<SortOption>('default');
+  const [isSortOpen, setIsSortOpen] = useState<boolean>(false);
+  const sortDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isSortOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        sortDropdownRef.current &&
+        !sortDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsSortOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsSortOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isSortOpen]);
   const [initialCount, setInitialCount] = useState<number>(
     DEFAULT_VISIBLE_COUNT,
   );
@@ -108,7 +147,7 @@ export function ProductCatalog() {
     const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const descWordStartRegex = query ? new RegExp(`\\b${escapedQuery}`, 'i') : null;
 
-    return PRODUCTS.filter((product) => {
+    const filtered = PRODUCTS.filter((product) => {
       // 1. Category Filter
       if (selectedCategory !== 'all' && product.category !== selectedCategory) {
         return false;
@@ -123,7 +162,15 @@ export function ProductCatalog() {
         : false;
       return matchesName || matchesDesc;
     });
-  }, [selectedCategory, appliedSearch]);
+
+    if (sortOrder === 'az') {
+      return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (sortOrder === 'za') {
+      return [...filtered].sort((a, b) => b.name.localeCompare(a.name));
+    }
+    return filtered;
+  }, [selectedCategory, appliedSearch, sortOrder]);
 
   // Progressive Reveal Calculations
   const totalProducts = filteredProducts.length;
@@ -199,6 +246,7 @@ export function ProductCatalog() {
   const handleResetAll = () => {
     setSearchInput('');
     setAppliedSearch('');
+    setSortOrder('default');
     setVisibleCount(initialCount);
     router.push('/products', { scroll: false });
   };
@@ -267,10 +315,10 @@ export function ProductCatalog() {
         </div>
 
         {/* Product Listing Toolbar: Left: Heading & Count | Centre: Search Products | Right: View & Sort */}
-        <div className='flex flex-col items-center md:items-center md:flex-row  gap-4 mb-6 pb-4 border-b border-border-subtle'>
+        <div className='grid grid-cols-[1fr_auto] lg:flex lg:items-center gap-3 lg:gap-4 mb-6 pb-4 border-b border-border-subtle'>
           {/* Left: Heading and Result Count */}
-          <div className='flex flex-wrap items-baseline md:items-center gap-x-2.5 gap-y-1 shrink-0'>
-            <span className='font-body text-xs sm:text-sm text-slate-500 whitespace-nowrap'>
+          <div className='flex items-center min-w-0 lg:shrink-0'>
+            <span className='font-body text-xs sm:text-sm text-slate-500 leading-snug'>
               Showing {showingCount} of {totalProducts}{' '}
               {CATEGORY_TABS.find((tab) => tab.id === selectedCategory)
                 ?.label || 'Products'}
@@ -278,7 +326,7 @@ export function ProductCatalog() {
           </div>
 
           {/* Centre: Product Search Field */}
-          <div className='w-full md:mx-4'>
+          <div className='col-span-2 order-3 lg:order-2 w-full lg:flex-1 lg:mx-2'>
             <form
               onSubmit={handleSearchSubmit}
               className='relative flex items-center bg-white border border-border-subtle rounded-full shadow-subtle focus-within:border-brand-red focus-within:ring-2 focus-within:ring-brand-red/15 transition-all p-1 pl-3.5 sm:pl-4 overflow-hidden h-11'
@@ -316,9 +364,10 @@ export function ProductCatalog() {
             </form>
           </div>
 
-          {/* Right: Custom Visible Count (hidden on mobile) */}
-          <div className='hidden md:flex items-center justify-end gap-2.5 sm:gap-3 shrink-0'>
-            <div className='flex items-center gap-2 h-11 text-xs font-semibold text-slate-500 whitespace-nowrap'>
+          {/* Right: Custom Visible Count & Sort */}
+          <div className='order-2 lg:order-3 flex items-center justify-end gap-2.5 sm:gap-3 shrink-0'>
+            {/* Visible Count (hidden on mobile) */}
+            <div className='hidden md:flex items-center gap-2 h-11 text-xs font-semibold text-slate-500 whitespace-nowrap'>
               <label
                 htmlFor='products-per-page-input'
                 className='cursor-pointer text-slate-500'
@@ -343,6 +392,71 @@ export function ProductCatalog() {
               <span className='text-xs font-semibold text-slate-500'>
                 items
               </span>
+            </div>
+
+            {/* Sort Order Dropdown */}
+            <div ref={sortDropdownRef} className='relative'>
+              <button
+                type='button'
+                onClick={() => setIsSortOpen((prev) => !prev)}
+                aria-haspopup='listbox'
+                aria-expanded={isSortOpen}
+                aria-label={`Sort products: ${
+                  SORT_OPTIONS.find((opt) => opt.value === sortOrder)?.label ??
+                  'Default'
+                }`}
+                className={`h-11 min-w-touch inline-flex items-center justify-center gap-2 px-3 sm:px-3.5 rounded-xl border bg-white text-xs sm:text-sm font-heading font-semibold text-slate-700 transition-all cursor-pointer whitespace-nowrap ${
+                  isSortOpen
+                    ? 'border-brand-red/50 ring-2 ring-brand-red/20 text-slate-dark'
+                    : 'border-border-subtle hover:border-slate-400 hover:text-slate-dark'
+                }`}
+              >
+                <ListFilter
+                  className='w-4 h-4 text-slate-500 shrink-0'
+                  aria-hidden='true'
+                />
+                <span className='hidden sm:inline'>
+                  {SORT_OPTIONS.find((opt) => opt.value === sortOrder)?.label ??
+                    'Default'}
+                </span>
+              </button>
+
+              {isSortOpen && (
+                <div
+                  role='listbox'
+                  aria-label='Sort order options'
+                  className='absolute right-0 mt-2 w-44 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white shadow-lg py-1.5 z-30'
+                >
+                  {SORT_OPTIONS.map((option) => {
+                    const isSelected = sortOrder === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type='button'
+                        role='option'
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setSortOrder(option.value);
+                          setIsSortOpen(false);
+                        }}
+                        className={`w-full min-h-touch px-4 py-2 text-left text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'font-semibold text-slate-dark bg-slate-50/60'
+                            : 'font-medium text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        <span>{option.label}</span>
+                        {isSelected && (
+                          <Check
+                            className='w-4 h-4 text-brand-red shrink-0'
+                            aria-hidden='true'
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
