@@ -19,9 +19,7 @@ export function ContactDetailItem({
   className = '',
 }: ContactDetailItemProps) {
   return (
-    <div
-      className={`flex items-start gap-3.5 pb-4 border-b border-border-subtle ${className}`}
-    >
+    <div className={`flex items-start gap-3.5 pb-4 border-b border-border-subtle ${className}`}>
       <span
         className='w-10 h-10 rounded-xl bg-red-50 text-brand-red border border-red-100 flex items-center justify-center shrink-0 mt-0.5'
         aria-hidden='true'
@@ -42,11 +40,7 @@ export function ContactInfoCard() {
   const whatsappUrl = buildWhatsAppQuoteUrl();
 
   return (
-    <SpotlightCard
-      className='h-full rounded-2xl flex flex-col'
-      maxTilt={1.5}
-      hoverScale={1.005}
-    >
+    <SpotlightCard className='h-full rounded-2xl flex flex-col' maxTilt={1.5} hoverScale={1.005}>
       <article className='rounded-2xl border border-border-subtle overflow-hidden shadow-card bg-white flex flex-col h-full flex-1'>
         {/* Card Header */}
         <div className='flex items-start gap-4 p-6 sm:p-8 bg-gradient-to-br from-brand-red to-brand-red-dark text-white'>
@@ -57,9 +51,8 @@ export function ContactInfoCard() {
               Cleaning Care Trading Co.
             </h3>
             <p className='font-body text-white/90 text-md leading-relaxed'>
-              Our team is ready to support your business with product
-              information, quotations and reliable supply solutions across the
-              Kingdom.
+              Our team is ready to support your business with product information, quotations and
+              reliable supply solutions across the Kingdom.
             </p>
           </div>
         </div>
@@ -69,13 +62,10 @@ export function ContactInfoCard() {
           {/* Contact Details List */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             {/* Direct Phone Call */}
-            <ContactDetailItem
-              icon={<Phone className='w-5 h-5' />}
-              label='PHONE NUMBER'
-            >
+            <ContactDetailItem icon={<Phone className='w-5 h-5' />} label='PHONE NUMBER'>
               <a
                 href={`tel:${COMPANY_DATA.phoneTel}`}
-                className='text-sm font-semibold text-slate-dark hover:text-brand-red min-h-touch flex items-center transition-colors'
+                className='text-sm font-semibold text-slate-dark hover:text-brand-red  flex items-center transition-colors'
                 title='Call Cleaning Care Trading Co.'
               >
                 {COMPANY_DATA.phone}
@@ -83,15 +73,12 @@ export function ContactInfoCard() {
             </ContactDetailItem>
 
             {/* WhatsApp */}
-            <ContactDetailItem
-              icon={<WhatsAppIcon className='w-5 h-5' />}
-              label='WHATSAPP'
-            >
+            <ContactDetailItem icon={<WhatsAppIcon className='w-5 h-5' />} label='WHATSAPP'>
               <a
                 href={whatsappUrl}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='inline-flex items-center gap-1.5 text-sm font-semibold text-slate-dark hover:text-brand-red min-h-touch transition-colors group'
+                className='inline-flex items-center gap-1.5 text-sm font-semibold text-slate-dark hover:text-brand-red  transition-colors group'
                 title='Chat with Sales Desk on WhatsApp'
               >
                 <span>{COMPANY_DATA.phone}</span>
@@ -99,13 +86,10 @@ export function ContactInfoCard() {
             </ContactDetailItem>
 
             {/* Email Us */}
-            <ContactDetailItem
-              icon={<Mail className='w-5 h-5' />}
-              label='EMAIL US'
-            >
+            <ContactDetailItem icon={<Mail className='w-5 h-5' />} label='EMAIL US'>
               <a
                 href={`mailto:${COMPANY_DATA.emailSales}`}
-                className='text-sm sm:text-xs font-semibold text-slate-dark hover:text-brand-red min-h-touch flex items-center transition-colors'
+                className='text-sm sm:text-xs font-semibold text-slate-dark hover:text-brand-red  flex items-center transition-colors'
               >
                 {COMPANY_DATA.emailSales}
               </a>
@@ -131,10 +115,10 @@ export function ContactInfoCard() {
                 href={COMPANY_DATA.googleMapsUrl}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-sm font-semibold text-slate-dark hover:text-brand-red min-h-touch inline-flex items-center gap-1.5 transition-colors group'
+                className='text-sm font-semibold text-slate-dark hover:text-brand-red  inline-flex items-center gap-1.5 transition-colors group'
                 title='Open Riyadh location in Google Maps'
               >
-                <span className='whitespace-nowrap'>{COMPANY_DATA.location}</span>
+                <span>{COMPANY_DATA.location}</span>
               </a>
             </ContactDetailItem>
           </div>

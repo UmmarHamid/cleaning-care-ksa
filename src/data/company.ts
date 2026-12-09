@@ -60,7 +60,6 @@ export interface CompanyData {
   phoneRaw: string;
   phoneTel: string;
   emailSales: string;
-  emailInfo: string;
   emailLegacy: string;
   googleMapsUrl: string;
   googleMapsEmbedUrl: string;
@@ -96,7 +95,7 @@ export const COMPANY_DATA: CompanyData = {
   headline: 'Complete Cleaning,\nHygiene & Facility\nSupply Solutions',
   shortDescription:
     'A trusted B2B distributor in Riyadh, serving businesses across the Kingdom of Saudi Arabia with bulk supply, reliable inventory and fast dispatch.',
-  location: 'Riyadh, Kingdom of Saudi Arabia',
+  location: '2674 Al Kharj Rd, Ghubairah, Riyadh 12873, Saudi Arabia',
   city: 'Riyadh',
   country: 'Kingdom of Saudi Arabia',
   serviceArea: 'Kingdom of Saudi Arabia (KSA)',
@@ -105,11 +104,13 @@ export const COMPANY_DATA: CompanyData = {
   phoneRaw: CONTACT_PHONE.raw,
   phoneTel: CONTACT_PHONE.tel,
   emailSales: 'sales@cleaningcaretradingco.com',
-  emailInfo: 'info@cleaningcaretradingco.com',
   emailLegacy: 'cleaningcaretradingest@gmail.com',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Riyadh%2C+Saudi+Arabia',
+  googleMapsUrl:
+    'https://maps.google.com/maps/search/Cleaning%20Care%20Trading%20Establishment/@24.624216079711914,46.742454528808594,17z?hl=en',
+  // googleMapsEmbedUrl1:
+  //   'https://maps.google.com/maps/search/Cleaning%20Care%20Trading%20Establishment/@24.624216079711914,46.742454528808594,17z?hl=en&output=embed',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=Riyadh%2C%20Saudi%20Arabia&t=&z=12&ie=UTF8&iwloc=&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3626.9847614328946!2d46.73768989678955!3d24.6242101!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f05d505d8f997%3A0x5678f4e6487f3c72!2sCLEANING%20CARE%20TRADING%20EST!5e0!3m2!1sen!2sin!4v1796831740496!5m2!1sen!2sin',
 
   stats: [
     {
