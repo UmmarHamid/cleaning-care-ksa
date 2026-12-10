@@ -44,7 +44,7 @@ export function Footer() {
           <div className='md:col-span-1 lg:col-span-5 flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start md:gap-6 lg:gap-0 justify-start'>
             <Link
               className='min-h-touch flex items-center mb-2 md:mb-0 lg:mb-2 shrink-0'
-              href='/#home'
+              href='/'
               aria-label='Cleaning Care Trading Co. home'
             >
               <BrandLogo variant='dark' size='footer' />

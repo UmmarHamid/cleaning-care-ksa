@@ -87,8 +87,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Disinfectants & Sanitizers',
         category: 'cleaning-materials',
         image: '/assets/images/products/hand-sanitizer.webp',
-        imageAlt:
-          'Commercial disinfectant and sanitizing solutions for workplace hygiene',
+        imageAlt: 'Commercial disinfectant and sanitizing solutions for workplace hygiene',
         description:
           'Sanitizing and disinfection solutions formulated for surface hygiene and routine cleanliness in commercial premises. Intended for regular surface wiping and sanitation protocols across workplaces, schools, and business facilities.',
         specifications: [],
@@ -99,8 +98,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Glass Cleaners',
         category: 'cleaning-materials',
         image: '/assets/images/products/glass-cleaners.webp',
-        imageAlt:
-          'Commercial glass cleaner spray bottles for streak-free surface cleaning',
+        imageAlt: 'Commercial glass cleaner spray bottles for streak-free surface cleaning',
         description:
           'Liquid cleaning formulations developed for streak-free wiping of commercial glass, storefront display cases, architectural partitions, and mirrors. Leaves surfaces clear of fingerprints and routine dust marks.',
         specifications: [],
@@ -110,8 +108,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Floor Cleaners',
         category: 'cleaning-materials',
         image: '/assets/images/products/floor-cleaner.webp',
-        imageAlt:
-          'Commercial floor cleaner liquid containers for facility maintenance',
+        imageAlt: 'Commercial floor cleaner liquid containers for facility maintenance',
         description:
           'Concentrated liquid floor cleaners suitable for manual mopping and standard floor scrubber machines. Formulated for daily cleaning of tiled, polished concrete, and commercial floor surfaces across facilities.',
         specifications: [],
@@ -121,8 +118,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Degreasers',
         category: 'cleaning-materials',
         image: '/assets/images/products/degreasers.webp',
-        imageAlt:
-          'Heavy-duty industrial degreaser chemical containers for commercial facilities',
+        imageAlt: 'Heavy-duty industrial degreaser chemical containers for commercial facilities',
         description:
           'Heavy-duty cleaning formulations intended to assist with breaking down and lifting grease, grime, and oil deposits. Suitable for commercial kitchens, workshop floors, industrial equipment, and maintenance environments.',
         specifications: [],
@@ -132,8 +128,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Washroom Cleaners',
         category: 'cleaning-materials',
         image: '/assets/images/products/washroom-cleaners.webp',
-        imageAlt:
-          'Commercial washroom and restroom cleaner bottles for sanitary fixtures',
+        imageAlt: 'Commercial washroom and restroom cleaner bottles for sanitary fixtures',
         description:
           'Targeted hygiene cleaners formulated for everyday washing of sanitary basins, ceramic wall and floor tiles, urinals, and restroom surfaces in public and corporate facilities.',
         specifications: [],
@@ -143,8 +138,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Carpet Shampoos',
         category: 'cleaning-materials',
         image: '/assets/images/products/carpet-cleaning.webp',
-        imageAlt:
-          'Commercial carpet shampoo and upholstery cleaning solution containers',
+        imageAlt: 'Commercial carpet shampoo and upholstery cleaning solution containers',
         description:
           'Carpet cleaning solutions designed for use in extraction cleaning machines and manual spot cleaning. Lifts embedded dirt and refreshes high-traffic carpets and textile floor coverings in commercial buildings.',
         specifications: [],
@@ -176,8 +170,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Room Fresheners',
         category: 'cleaning-materials',
         image: '/assets/images/products/fragrance.webp',
-        imageAlt:
-          'Commercial room freshener and air deodorizing spray containers',
+        imageAlt: 'Commercial room freshener and air deodorizing spray containers',
         description:
           'Air deodorizers and fragrance solutions formulated to neutralize ambient odors and maintain pleasant indoor air quality in corporate offices, hotel corridors, restrooms, and reception lounges.',
         specifications: [],
@@ -201,8 +194,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Paper Towels & Tissue Rolls',
         category: 'hygiene-disposables',
         image: '/assets/images/products/toilet-tissue-rolls.webp',
-        imageAlt:
-          'Commercial paper towel rolls and institutional toilet tissue supplies',
+        imageAlt: 'Commercial paper towel rolls and institutional toilet tissue supplies',
         description:
           'Absorbent paper rolls and commercial restroom tissues designed for routine hand drying and washroom hygiene. Engineered for standard dispensers in corporate restrooms, medical clinics, and public facilities.',
         specifications: [],
@@ -213,20 +205,10 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Garbage Bags',
         category: 'hygiene-disposables',
         image: '/assets/images/products/heavy-duty-garbage-bags.webp',
-        imageAlt:
-          'Heavy-duty commercial garbage bags in rolls ranging from 10G to 100G',
+        imageAlt: 'Heavy-duty commercial garbage bags in rolls ranging from 10G to 100G',
         description:
           'Heavy-duty refuse liners engineered for reliable waste containment in commercial waste receptacles. Supplied in bulk rolls for facility maintenance, hospitality, and warehouse disposal requirements.',
-        specifications: [
-          '10G',
-          '20G',
-          '30G',
-          '50G',
-          '55G',
-          '70G',
-          '90G',
-          '100G',
-        ],
+        specifications: ['10G', '20G', '30G', '50G', '55G', '70G', '90G', '100G'],
         popular: true,
       },
       {
@@ -234,8 +216,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Shopping Bags',
         category: 'hygiene-disposables',
         image: '/assets/images/products/plastic-carry-bags.webp',
-        imageAlt:
-          'Commercial plastic shopping and carry bags for retail distribution',
+        imageAlt: 'Commercial plastic shopping and carry bags for retail distribution',
         description:
           'Durable plastic carry bags designed for retail merchandise packaging, takeaway packaging, and general commercial transport of goods.',
         specifications: ['All Sizes'],
@@ -245,8 +226,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Disposable Plates, Bowls, Cups, Spoons & Forks',
         category: 'hygiene-disposables',
         image: '/assets/images/products/disposable-plates.webp',
-        imageAlt:
-          'Disposable dining tableware including plates, bowls, cups, and cutlery',
+        imageAlt: 'Disposable dining tableware including plates, bowls, cups, and cutlery',
         description:
           'Single-use dining supplies suited for event catering, corporate cafeterias, and institutional meal services. Includes plates, bowls, drinking cups, and disposable utensils.',
         specifications: [],
@@ -256,8 +236,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Vinyl Gloves',
         category: 'hygiene-disposables',
         image: '/assets/images/products/vinyl-gloves.webp',
-        imageAlt:
-          'Powder-free disposable vinyl gloves for food handling and hygiene maintenance',
+        imageAlt: 'Powder-free disposable vinyl gloves for food handling and hygiene maintenance',
         description:
           'Disposable powder-free vinyl gloves engineered for food service, catering, cleaning, and general-purpose hygienic handling.',
         specifications: [],
@@ -267,8 +246,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Hair Net',
         category: 'hygiene-disposables',
         image: '/assets/images/products/hair-net.webp',
-        imageAlt:
-          'Disposable non-woven bouffant hair nets for kitchens and cleanrooms',
+        imageAlt: 'Disposable non-woven bouffant hair nets for kitchens and cleanrooms',
         description:
           'Breathable disposable bouffant hair nets designed for food processing units, commercial kitchens, healthcare, and hygiene-controlled environments.',
         specifications: [],
@@ -278,8 +256,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Shoe Cover',
         category: 'hygiene-disposables',
         image: '/assets/images/products/shoe-covers.webp',
-        imageAlt:
-          'Disposable non-slip protective shoe covers for clean facility access',
+        imageAlt: 'Disposable non-slip protective shoe covers for clean facility access',
         description:
           'Disposable protective shoe covers designed to maintain floor cleanliness and prevent cross-contamination in clinics, labs, kitchens, and cleanrooms.',
         specifications: [],
@@ -300,8 +277,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Plastic Drums',
         category: 'hygiene-disposables',
         image: '/assets/images/products/hdpe-plastic-drums.webp',
-        imageAlt:
-          'Industrial HDPE plastic drums available from 10G to 1100G capacity',
+        imageAlt: 'Industrial HDPE plastic drums available from 10G to 1100G capacity',
         description:
           'Industrial-grade molded plastic drums and bulk containers designed for secure storage and liquid containment across commercial facilities, processing units, and logistics yards.',
         specifications: [
@@ -325,8 +301,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Aluminium & Cling Foils',
         category: 'hygiene-disposables',
         image: '/assets/images/products/aluminium-foil.webp',
-        imageAlt:
-          'Commercial grade aluminium foil and food wrap packaging rolls',
+        imageAlt: 'Commercial grade aluminium foil and food wrap packaging rolls',
         description:
           'Commercial aluminium foil rolls and stretch cling film wraps for preserving, wrapping, and covering food items in commercial kitchens, bakeries, and catering operations.',
         specifications: [],
@@ -336,8 +311,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Bubble Wrap',
         category: 'hygiene-disposables',
         image: '/assets/images/products/bubble-wrap-roll.webp',
-        imageAlt:
-          'Protective cushioning bubble wrap rolls for commercial packaging and shipping',
+        imageAlt: 'Protective cushioning bubble wrap rolls for commercial packaging and shipping',
         description:
           'Air-cushioned protective bubble wrap rolls engineered for safeguarding fragile goods, equipment, and commercial inventory during transit and warehousing.',
         specifications: [],
@@ -347,8 +321,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Packing Roll',
         category: 'hygiene-disposables',
         image: '/assets/images/products/packing-roll.webp',
-        imageAlt:
-          'Industrial stretch film and commercial packing rolls for pallet wrapping',
+        imageAlt: 'Industrial stretch film and commercial packing rolls for pallet wrapping',
         description:
           'Heavy-duty stretch film and commercial packing rolls designed for securing palletized loads, bundling cartons, and protecting warehouse stock.',
         specifications: [],
@@ -358,8 +331,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Barrel',
         category: 'hygiene-disposables',
         image: '/assets/images/products/barrel.webp',
-        imageAlt:
-          'Heavy-duty industrial plastic barrels for bulk liquid and material containment',
+        imageAlt: 'Heavy-duty industrial plastic barrels for bulk liquid and material containment',
         description:
           'Durable molded industrial barrels designed for bulk storage, chemical handling, and secure liquid or dry-material containment across commercial facilities.',
         specifications: [],
@@ -383,8 +355,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Mops & Buckets',
         category: 'cleaning-equipment-tools',
         image: '/assets/images/products/mop-bucket.webp',
-        imageAlt:
-          'Commercial mop and wringer bucket combination for janitorial floor maintenance',
+        imageAlt: 'Commercial mop and wringer bucket combination for janitorial floor maintenance',
         description:
           'Commercial wet mopping systems and wheeled bucket units equipped with downpress wringers. Designed for efficient floor washing and maintenance across large commercial floor areas.',
         specifications: [],
@@ -395,8 +366,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Microfiber Cloths',
         category: 'cleaning-equipment-tools',
         image: '/assets/images/products/fibre-cloths.webp',
-        imageAlt:
-          'Commercial microfiber cleaning cloths for surface wiping and polishing',
+        imageAlt: 'Commercial microfiber cleaning cloths for surface wiping and polishing',
         description:
           'Lint-free microfiber cloths suitable for dry dusting, wet wiping, and surface polishing on desks, glass partitions, electronics, and delicate finishes without scratching.',
         specifications: [],
@@ -406,8 +376,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Brooms, Brushes & Wipers',
         category: 'cleaning-equipment-tools',
         image: '/assets/images/products/cleaning-broom.webp',
-        imageAlt:
-          'Commercial sweeping brooms, scrub brushes and rubber floor squeegees',
+        imageAlt: 'Commercial sweeping brooms, scrub brushes and rubber floor squeegees',
         description:
           'Manual floor maintenance tools designed for routine sweeping, floor scrubbing, and surface water removal in walkways, warehouse floors, and facility corridors.',
         specifications: [],
@@ -417,8 +386,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Cleaning Carts',
         category: 'cleaning-equipment-tools',
         image: '/assets/images/products/cleaning-cart.webp',
-        imageAlt:
-          'Janitorial service cart trolley with shelves and waste collection bag',
+        imageAlt: 'Janitorial service cart trolley with shelves and waste collection bag',
         description:
           'Mobile housekeeping service trolleys designed for carrying cleaning supplies, replacement consumables, and waste bags during routine janitorial operations in commercial buildings.',
         specifications: [],
@@ -428,8 +396,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Floor Pads & Accessories',
         category: 'cleaning-equipment-tools',
         image: '/assets/images/products/cleaning-pads-and-accessories.webp',
-        imageAlt:
-          'Commercial floor scrubber machine pads and polishing accessories',
+        imageAlt: 'Commercial floor scrubber machine pads and polishing accessories',
         description:
           'Circular floor machine pads designed for scrubbing, stripping, and buffing operations on commercial floor surfaces with rotary floor machines.',
         specifications: [],
@@ -439,8 +406,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Washing Tub',
         category: 'cleaning-equipment-tools',
         image: '/assets/images/products/washing-tub.webp',
-        imageAlt:
-          'Heavy-duty plastic washing tubs for commercial cleaning and utility tasks',
+        imageAlt: 'Heavy-duty plastic washing tubs for commercial cleaning and utility tasks',
         description:
           'Heavy-duty molded plastic washing tubs built for soaking, manual washing, janitorial utility, and commercial facility maintenance.',
         specifications: [],
@@ -450,8 +416,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Door Mat',
         category: 'cleaning-equipment-tools',
         image: '/assets/images/products/rubber-doormat.webp',
-        imageAlt:
-          'Commercial entrance door mats for dirt trapping and floor protection',
+        imageAlt: 'Commercial entrance door mats for dirt trapping and floor protection',
         description:
           'Durable commercial entrance and utility door mats designed to trap dust, sand, and moisture at building entryways and high-traffic corridors.',
         specifications: [],
@@ -475,8 +440,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Plastic Safety Barricades',
         category: 'safety-products',
         image: '/assets/images/products/plastic-safety-barricades.webp',
-        imageAlt:
-          'Modular interlocking plastic safety barricades for perimeter control',
+        imageAlt: 'Modular interlocking plastic safety barricades for perimeter control',
         description:
           'Interlocking plastic barricades engineered for crowd guidance, temporary maintenance perimeters, pedestrian channelization, and safety zoning across commercial facilities.',
         specifications: [],
@@ -487,8 +451,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Safety Cones',
         category: 'safety-products',
         image: '/assets/images/products/safety-cone.webp',
-        imageAlt:
-          'High-visibility traffic safety cones for work zone and hazard demarcation',
+        imageAlt: 'High-visibility traffic safety cones for work zone and hazard demarcation',
         description:
           'Cone markers designed for delineating temporary work zones, wet floor areas, parking bays, and maintenance points in commercial and outdoor premises.',
         specifications: [],
@@ -498,8 +461,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Flexible Cylinders & Cones',
         category: 'safety-products',
         image: '/assets/images/products/safety-cylinder.webp',
-        imageAlt:
-          'Flexible delineator posts and rebound safety cylinders for traffic guidance',
+        imageAlt: 'Flexible delineator posts and rebound safety cylinders for traffic guidance',
         description:
           'Flexible delineators and safety guide posts designed for vehicle route channelization, lane separation, and boundary marking in parking garages and commercial premises.',
         specifications: [],
@@ -509,8 +471,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Waste Containers',
         category: 'safety-products',
         image: '/assets/images/products/waste-bins.webp',
-        imageAlt:
-          'Heavy-duty wheeled commercial mobile waste containers and refuse bins',
+        imageAlt: 'Heavy-duty wheeled commercial mobile waste containers and refuse bins',
         description:
           'Mobile refuse containers and wheeled bins designed for central waste collection and disposal in commercial properties, residential compounds, and business facilities.',
         specifications: [],
@@ -520,8 +481,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Plastic Palettes',
         category: 'safety-products',
         image: '/assets/images/products/plastic-pallets.webp',
-        imageAlt:
-          'Heavy-duty industrial molded plastic pallets for warehouse material handling',
+        imageAlt: 'Heavy-duty industrial molded plastic pallets for warehouse material handling',
         description:
           'Molded plastic pallets designed for storing, stacking, and transporting packaged inventory with forklifts and pallet jacks in warehouse and logistics environments.',
         specifications: [],
@@ -531,8 +491,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Dustbins',
         category: 'safety-products',
         image: '/assets/images/products/dustbin.webp',
-        imageAlt:
-          'Commercial indoor and outdoor plastic dustbins for facility waste disposal',
+        imageAlt: 'Commercial indoor and outdoor plastic dustbins for facility waste disposal',
         description:
           'Durable plastic dustbins with swing, pedal, or open-top lids designed for offices, washrooms, corridors, and commercial premises.',
         specifications: [],
@@ -542,8 +501,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Gloves',
         category: 'safety-products',
         image: '/assets/images/products/protective-gloves.webp',
-        imageAlt:
-          'Protective work and safety gloves for industrial and facility handling',
+        imageAlt: 'Protective work and safety gloves for industrial and facility handling',
         description:
           'General-purpose protective work gloves engineered for warehouse handling, maintenance tasks, and workplace hand safety.',
         specifications: [],
@@ -578,8 +536,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Star Chair Without Arm',
         category: 'furniture',
         image: '/assets/images/furniture-images/star-chair-without-arm.webp',
-        imageAlt:
-          'Star Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
+        imageAlt: 'Star Chair Without Arm — Cleaning Care Trading Co. Wholesale KSA',
         description:
           'A plastic chair with a simple backrest and an armless design, suitable for everyday seating.',
         specifications: [],
@@ -599,8 +556,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Small Puffed Square Chair',
         category: 'furniture',
         image: '/assets/images/furniture-images/small-puffed-square-chair.webp',
-        imageAlt:
-          'Small Puffed Square Chair — Cleaning Care Trading Co. Wholesale KSA',
+        imageAlt: 'Small Puffed Square Chair — Cleaning Care Trading Co. Wholesale KSA',
         description:
           'A compact square plastic stool-style seating option designed for everyday use.',
         specifications: [],
@@ -610,10 +566,8 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Square Central Chair',
         category: 'furniture',
         image: '/assets/images/furniture-images/square-central-chair.webp',
-        imageAlt:
-          'Square Central Chair — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A square-profile plastic seating stool designed for practical everyday use.',
+        imageAlt: 'Square Central Chair — Cleaning Care Trading Co. Wholesale KSA',
+        description: 'A square-profile plastic seating stool designed for practical everyday use.',
         specifications: [],
       },
       {
@@ -622,8 +576,7 @@ export const DIVISIONS: DivisionCategory[] = [
         category: 'furniture',
         image: '/assets/images/furniture-images/round-table.webp',
         imageAlt: 'Round Table — Cleaning Care Trading Co. Wholesale KSA',
-        description:
-          'A round table suitable for everyday indoor or outdoor use.',
+        description: 'A round table suitable for everyday indoor or outdoor use.',
         specifications: [],
       },
       {
@@ -650,8 +603,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Cooler',
         category: 'furniture',
         image: '/assets/images/products/water-cooler.webp',
-        imageAlt:
-          'Insulated heavy-duty plastic coolers for outdoor, site, and catering use',
+        imageAlt: 'Insulated heavy-duty plastic coolers for outdoor, site, and catering use',
         description:
           'Insulated plastic coolers built to keep water and beverages cold for outdoor work sites, catering events, and facility break areas.',
         specifications: [],
@@ -661,8 +613,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Water Container',
         category: 'furniture',
         image: '/assets/images/products/water-container.webp',
-        imageAlt:
-          'Food-grade plastic water containers and jerrycans for facility supply',
+        imageAlt: 'Food-grade plastic water containers and jerrycans for facility supply',
         description:
           'Food-grade molded plastic water containers and dispensers designed for safe drinking water storage and transport in camps, offices, and sites.',
         specifications: [],
@@ -672,8 +623,7 @@ export const DIVISIONS: DivisionCategory[] = [
         name: 'Mugs',
         category: 'furniture',
         image: '/assets/images/products/mugs.webp',
-        imageAlt:
-          'Durable molded plastic utility mugs for washrooms and everyday use',
+        imageAlt: 'Durable molded plastic utility mugs for washrooms and everyday use',
         description:
           'Lightweight, unbreakable molded plastic utility mugs suited for washrooms, hospitality facilities, and everyday commercial use.',
         specifications: [],
@@ -685,29 +635,22 @@ export const DIVISIONS: DivisionCategory[] = [
 /**
  * Official division showcase hero images for homepage cards.
  */
-const DIVISION_HERO_IMAGES: Record<
-  CategoryId,
-  { image: string; imageAlt: string }
-> = {
+const DIVISION_HERO_IMAGES: Record<CategoryId, { image: string; imageAlt: string }> = {
   'cleaning-materials': {
     image: '/assets/images/product-section-product-1.webp',
-    imageAlt:
-      'Commercial cleaning chemical containers and industrial solutions',
+    imageAlt: 'Commercial cleaning chemical containers and industrial solutions',
   },
   'hygiene-disposables': {
     image: '/assets/images/product-section-product-2.webp',
-    imageAlt:
-      'Paper tissue rolls, commercial trash liners, plastic drums and hygiene supplies',
+    imageAlt: 'Paper tissue rolls, commercial trash liners, plastic drums and hygiene supplies',
   },
   'cleaning-equipment-tools': {
-    image: '/assets/images/product-section-product-4.webp',
-    imageAlt:
-      'Janitorial cleaning equipment, microfiber cloths and commercial tools',
+    image: '/assets/images/product-section-product-3.webp',
+    imageAlt: 'Janitorial cleaning equipment, microfiber cloths and commercial tools',
   },
   'safety-products': {
-    image: '/assets/images/product-section-product-3.webp',
-    imageAlt:
-      'Roadway safety barricades, traffic cones and commercial waste containers',
+    image: '/assets/images/product-section-product-4.webp',
+    imageAlt: 'Roadway safety barricades, traffic cones and commercial waste containers',
   },
   furniture: {
     image: '/assets/images/product-section-product-5.webp',
@@ -760,12 +703,7 @@ export const ARCHIVED_PRODUCTS: readonly ProductItem[] = [
     category: 'hygiene-disposables',
     description:
       'Wide-mouth open-top HDPE barrels with heavy-duty locking rings for solids, powders, and liquids.',
-    specifications: [
-      '30L Open-Top',
-      '60L Clamp-Ring',
-      '120L Barrel',
-      '220L Full-Open',
-    ],
+    specifications: ['30L Open-Top', '60L Clamp-Ring', '120L Barrel', '220L Full-Open'],
     packagingNote: 'Airtight EPDM gasket with galvanized steel locking ring',
     image: '/assets/images/products/hdpe-plastic-drums.webp',
     imageAlt: 'Chemical storage barrels with galvanized clamp rings',
@@ -776,11 +714,7 @@ export const ARCHIVED_PRODUCTS: readonly ProductItem[] = [
     category: 'safety-products',
     description:
       'Color-coded multi-stream sorting bins for corporate office lobbies, schools, and hospitals.',
-    specifications: [
-      '3-Compartment Station',
-      '4-Stream Center',
-      '60L Slim Bin',
-    ],
+    specifications: ['3-Compartment Station', '4-Stream Center', '60L Slim Bin'],
     packagingNote: 'Supplied with Arabic/English categorization labels',
     image: '/assets/images/products/waste-bins.webp',
     imageAlt: 'Colour-coded indoor waste and recycling stations',

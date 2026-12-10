@@ -20,7 +20,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', href: '/#home' },
+  { id: 'home', label: 'Home', href: '/' },
   { id: 'about', label: 'About Us', href: '/#about' },
   { id: 'products', label: 'Products', href: '/products', isPageRoute: true },
   { id: 'infrastructure', label: 'Infrastructure', href: '/#infrastructure' },
@@ -34,32 +34,47 @@ export function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const lockScrollSpyUntilRef = useRef<number>(0);
 
-  const isProductsPage = pathname === '/products';
+  const normalizedPath = pathname?.replace(/\/+$/, '') || '/';
+  const isHomePage = normalizedPath === '/';
+  const isProductsPage = normalizedPath === '/products';
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const closeMenu = () => setIsOpen(false);
 
   useEffect(() => {
-    if (isProductsPage) return;
+    if (!isHomePage) return;
 
+    let isEffectActive = true;
     let initRafId: number | null = null;
+    let rafId: number | null = null;
+
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace('#', '') as SectionId;
+      if (SPY_SECTIONS.includes(hash)) {
+        lockScrollSpyUntilRef.current = Date.now() + 900;
+        setActiveSection(hash);
+      }
+    };
+
     const initialHash = window.location.hash.replace('#', '') as SectionId;
     if (SPY_SECTIONS.includes(initialHash)) {
-      // Avoid overwriting the hash while Next.js finishes initial hash scroll
-      lockScrollSpyUntilRef.current = Date.now() + 600;
-      initRafId = window.requestAnimationFrame(() => setActiveSection(initialHash));
+      lockScrollSpyUntilRef.current = Date.now() + 900;
+      initRafId = window.requestAnimationFrame(() => {
+        if (isEffectActive) setActiveSection(initialHash);
+      });
     }
-
-    let rafId: number | null = null;
 
     const updateActiveSectionFromScroll = () => {
       rafId = null;
-      if (Date.now() < lockScrollSpyUntilRef.current) return;
+      if (!isEffectActive || Date.now() < lockScrollSpyUntilRef.current) return;
 
-      const headerHeight = headerRef.current?.offsetHeight ?? 130;
+      // Guard against scroll events emitted during route transitions away from '/'
+      const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (currentPath !== '/') return;
+
+      const headerHeight = headerRef.current?.offsetHeight ?? 156;
       const threshold = headerHeight + 36;
 
-      // Highlight Contact when scrolled to the bottom of the page
       const isAtBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
 
@@ -77,26 +92,28 @@ export function Header() {
       }
 
       setActiveSection((prev) => (prev === nextSection ? prev : nextSection));
-
-      const targetPath = nextSection === 'home' ? '/' : `/#${nextSection}`;
-      const currentFull = `${window.location.pathname}${window.location.hash}`;
-      if (currentFull !== targetPath) {
-        window.history.replaceState(null, '', targetPath);
-      }
     };
 
     const handleScroll = () => {
+      const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (currentPath !== '/') return;
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(updateActiveSectionFromScroll);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+
     return () => {
+      isEffectActive = false;
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
       if (initRafId !== null) window.cancelAnimationFrame(initRafId);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [isProductsPage]);
+  }, [isHomePage]);
 
   const handleAnchorClick = (
     e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
@@ -104,8 +121,8 @@ export function Header() {
   ) => {
     closeMenu();
 
-    // When on /products, allow Next.js Link/Button to navigate back to /#section
-    if (isProductsPage) return;
+    // When on another route (e.g. /products), let Next.js Link/Button navigate to /#section
+    if (!isHomePage) return;
 
     e.preventDefault();
 
@@ -115,10 +132,10 @@ export function Header() {
     const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
 
     setActiveSection(sectionId);
-    lockScrollSpyUntilRef.current = Date.now() + (prefersReducedMotion ? 50 : 750);
+    lockScrollSpyUntilRef.current = Date.now() + (prefersReducedMotion ? 50 : 800);
 
     const targetPath = sectionId === 'home' ? '/' : `/#${sectionId}`;
-    window.history.replaceState(null, '', targetPath);
+    window.history.replaceState(window.history.state, '', targetPath);
 
     if (sectionId === 'home') {
       window.scrollTo({ top: 0, behavior });
@@ -128,7 +145,7 @@ export function Header() {
     const el = document.getElementById(sectionId);
     if (!el) return;
 
-    const headerHeight = headerRef.current?.offsetHeight ?? 130;
+    const headerHeight = headerRef.current?.offsetHeight ?? 156;
     const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight);
     window.scrollTo({ top: targetTop, behavior });
   };
@@ -139,7 +156,9 @@ export function Header() {
     <header ref={headerRef} className='sticky top-0 z-50 w-full shadow-subtle'>
       {/* Top Utility Bar */}
       <div className='hidden md:block w-full bg-brand-charcoal text-white text-xs border-b border-slate-800'>
-        <div className={`${SECTION_SPACING.container} min-h-[38px] flex items-center justify-between gap-4 flex-wrap`}>
+        <div
+          className={`${SECTION_SPACING.container} min-h-[38px] flex items-center justify-between gap-4 flex-wrap`}
+        >
           <div className='flex items-center gap-4 sm:gap-6 flex-wrap'>
             <a
               href={COMPANY_DATA.googleMapsUrl}
@@ -172,7 +191,9 @@ export function Header() {
 
       {/* Main Navigation Bar */}
       <div className='w-full bg-white/95 backdrop-blur-md border-b border-border-subtle relative'>
-        <div className={`${SECTION_SPACING.container} min-h-[96px] sm:min-h-[104px] py-1.5 flex items-center justify-between gap-6`}>
+        <div
+          className={`${SECTION_SPACING.container} min-h-[96px] sm:min-h-[104px] py-1.5 flex items-center justify-between gap-6`}
+        >
           <Link
             href='/'
             className='min-h-touch flex items-center shrink-0'
