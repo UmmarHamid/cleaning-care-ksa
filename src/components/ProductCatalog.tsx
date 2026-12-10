@@ -5,11 +5,7 @@ import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { PRODUCTS, CategoryId } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { Button } from '@/components/ui/Button';
-import {
-  buildCategoryUrl,
-  getCategoryFromSlug,
-  isValidCategorySlug,
-} from '@/lib/categories';
+import { buildCategoryUrl, getCategoryFromSlug, isValidCategorySlug } from '@/lib/categories';
 import {
   Search,
   X,
@@ -65,10 +61,7 @@ export function ProductCatalog() {
   const searchParams = useSearchParams();
 
   const rawCategoryParam = searchParams.get('category');
-  const selectedCategory = useMemo(
-    () => getCategoryFromSlug(rawCategoryParam),
-    [rawCategoryParam],
-  );
+  const selectedCategory = useMemo(() => getCategoryFromSlug(rawCategoryParam), [rawCategoryParam]);
 
   const [searchInput, setSearchInput] = useState<string>('');
   const [appliedSearch, setAppliedSearch] = useState<string>('');
@@ -80,10 +73,7 @@ export function ProductCatalog() {
     if (!isSortOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        sortDropdownRef.current &&
-        !sortDropdownRef.current.contains(event.target as Node)
-      ) {
+      if (sortDropdownRef.current && !sortDropdownRef.current.contains(event.target as Node)) {
         setIsSortOpen(false);
       }
     };
@@ -101,19 +91,11 @@ export function ProductCatalog() {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isSortOpen]);
-  const [initialCount, setInitialCount] = useState<number>(
-    DEFAULT_VISIBLE_COUNT,
-  );
-  const [visibleCount, setVisibleCount] = useState<number>(
-    DEFAULT_VISIBLE_COUNT,
-  );
-  const [countInput, setCountInput] = useState<string>(
-    String(DEFAULT_VISIBLE_COUNT),
-  );
+  const [initialCount, setInitialCount] = useState<number>(DEFAULT_VISIBLE_COUNT);
+  const [visibleCount, setVisibleCount] = useState<number>(DEFAULT_VISIBLE_COUNT);
+  const [countInput, setCountInput] = useState<string>(String(DEFAULT_VISIBLE_COUNT));
 
-  const [prevCategory, setPrevCategory] = useState<CategoryId | 'all'>(
-    selectedCategory,
-  );
+  const [prevCategory, setPrevCategory] = useState<CategoryId | 'all'>(selectedCategory);
 
   // Synchronize invalid or empty category query parameter in URL (fallback to All Products)
   useEffect(() => {
@@ -157,9 +139,7 @@ export function ProductCatalog() {
       if (!query) return true;
 
       const matchesName = product.name.toLowerCase().includes(query);
-      const matchesDesc = descWordStartRegex
-        ? descWordStartRegex.test(product.description)
-        : false;
+      const matchesDesc = descWordStartRegex ? descWordStartRegex.test(product.description) : false;
       return matchesName || matchesDesc;
     });
 
@@ -226,9 +206,7 @@ export function ProductCatalog() {
   // Search Submit Handler
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const inputEl = e.currentTarget.querySelector(
-      'input',
-    ) as HTMLInputElement | null;
+    const inputEl = e.currentTarget.querySelector('input') as HTMLInputElement | null;
     const query = inputEl ? inputEl.value : searchInput;
     setSearchInput(query);
     setAppliedSearch(query);
@@ -257,7 +235,7 @@ export function ProductCatalog() {
   };
 
   return (
-    <div id='products-catalog' className='py-8 bg-page-bg scroll-mt-24'>
+    <div className='py-8 bg-page-bg'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         {/* Category Cards Row */}
         <div
@@ -320,8 +298,7 @@ export function ProductCatalog() {
           <div className='flex items-center min-w-0 lg:shrink-0'>
             <span className='font-body text-xs sm:text-sm text-slate-500 leading-snug'>
               Showing {showingCount} of {totalProducts}{' '}
-              {CATEGORY_TABS.find((tab) => tab.id === selectedCategory)
-                ?.label || 'Products'}
+              {CATEGORY_TABS.find((tab) => tab.id === selectedCategory)?.label || 'Products'}
             </span>
           </div>
 
@@ -368,10 +345,7 @@ export function ProductCatalog() {
           <div className='order-2 lg:order-3 flex items-center justify-end gap-2.5 sm:gap-3 shrink-0'>
             {/* Visible Count (hidden on mobile) */}
             <div className='hidden md:flex items-center gap-2 h-11 text-xs font-semibold text-slate-500 whitespace-nowrap'>
-              <label
-                htmlFor='products-per-page-input'
-                className='cursor-pointer text-slate-500'
-              >
+              <label htmlFor='products-per-page-input' className='cursor-pointer text-slate-500'>
                 Show:
               </label>
               <div className='relative h-11 flex items-center'>
@@ -389,9 +363,7 @@ export function ProductCatalog() {
                   aria-label='Number of products to show'
                 />
               </div>
-              <span className='text-xs font-semibold text-slate-500'>
-                items
-              </span>
+              <span className='text-xs font-semibold text-slate-500'>items</span>
             </div>
 
             {/* Sort Order Dropdown */}
@@ -402,8 +374,7 @@ export function ProductCatalog() {
                 aria-haspopup='listbox'
                 aria-expanded={isSortOpen}
                 aria-label={`Sort products: ${
-                  SORT_OPTIONS.find((opt) => opt.value === sortOrder)?.label ??
-                  'Default'
+                  SORT_OPTIONS.find((opt) => opt.value === sortOrder)?.label ?? 'Default'
                 }`}
                 className={`h-11 min-w-touch inline-flex items-center justify-center gap-2 px-3 sm:px-3.5 rounded-xl border bg-white text-xs sm:text-sm font-heading font-semibold text-slate-700 transition-all cursor-pointer whitespace-nowrap ${
                   isSortOpen
@@ -411,13 +382,9 @@ export function ProductCatalog() {
                     : 'border-border-subtle hover:border-slate-400 hover:text-slate-dark'
                 }`}
               >
-                <ListFilter
-                  className='w-4 h-4 text-slate-500 shrink-0'
-                  aria-hidden='true'
-                />
-                <span className='hidden sm:inline'>
-                  {SORT_OPTIONS.find((opt) => opt.value === sortOrder)?.label ??
-                    'Default'}
+                <ListFilter className='w-4 h-4 text-slate-500 shrink-0' aria-hidden='true' />
+                <span className='hidden sm:inline text-xs'>
+                  {SORT_OPTIONS.find((opt) => opt.value === sortOrder)?.label ?? 'Default'}
                 </span>
               </button>
 
@@ -439,7 +406,7 @@ export function ProductCatalog() {
                           setSortOrder(option.value);
                           setIsSortOpen(false);
                         }}
-                        className={`w-full min-h-touch px-4 py-2 text-left text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer ${
+                        className={`w-full min-h-touch px-4 py-2 text-left text-xs flex items-center justify-between transition-colors cursor-pointer ${
                           isSelected
                             ? 'font-semibold text-slate-dark bg-slate-50/60'
                             : 'font-medium text-slate-700 hover:bg-slate-50'
@@ -447,10 +414,7 @@ export function ProductCatalog() {
                       >
                         <span>{option.label}</span>
                         {isSelected && (
-                          <Check
-                            className='w-4 h-4 text-brand-red shrink-0'
-                            aria-hidden='true'
-                          />
+                          <Check className='w-4 h-4 text-brand-red shrink-0' aria-hidden='true' />
                         )}
                       </button>
                     );
@@ -490,11 +454,7 @@ export function ProductCatalog() {
         {totalProducts > 0 ? (
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 xl:gap-6 mb-12'>
             {currentProducts.map((product, index) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                priority={index < 4}
-              />
+              <ProductCard key={product.id} product={product} priority={index < 4} />
             ))}
           </div>
         ) : (
@@ -507,9 +467,9 @@ export function ProductCatalog() {
               No products found
             </h3>
             <p className='text-xs sm:text-sm text-muted-gray mb-6 leading-relaxed'>
-              No products matched &ldquo;{appliedSearch}&rdquo; in the selected
-              category. Try searching for general terms like
-              &ldquo;cleaner&rdquo;, &ldquo;bag&rdquo;, or &ldquo;drum&rdquo;.
+              No products matched &ldquo;{appliedSearch}&rdquo; in the selected category. Try
+              searching for general terms like &ldquo;cleaner&rdquo;, &ldquo;bag&rdquo;, or
+              &ldquo;drum&rdquo;.
             </p>
             <Button
               variant='primary'

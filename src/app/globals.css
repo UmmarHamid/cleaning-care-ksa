@@ -141,12 +141,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 112px;
 }
 
 @media (min-width: 768px) {
   html {
-    scroll-padding-top: 136px;
+    scroll-padding-top: 160px;
   }
 }
 
