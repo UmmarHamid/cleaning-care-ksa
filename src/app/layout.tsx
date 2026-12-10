@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { COMPANY_DATA, SITE_URL } from '@/data/company';
 import { BRAND_COLORS } from '@/lib/tokens';
-import { JsonLd } from '@/components/JsonLd';
+import { StructuredData } from '@/components/seo/StructuredData';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
@@ -93,7 +93,7 @@ export default function RootLayout({
   return (
     <html lang='en' data-scroll-behavior='smooth'>
       <head>
-        <JsonLd />
+        <StructuredData />
       </head>
       <body>
         <Header />

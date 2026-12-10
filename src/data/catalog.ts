@@ -638,23 +638,23 @@ export const DIVISIONS: DivisionCategory[] = [
 const DIVISION_HERO_IMAGES: Record<CategoryId, { image: string; imageAlt: string }> = {
   'cleaning-materials': {
     image: '/assets/images/product-section-product-1.webp',
-    imageAlt: 'Commercial cleaning chemical containers and industrial solutions',
+    imageAlt: 'Commercial cleaning chemical containers and industrial hygiene solutions wholesale Riyadh',
   },
   'hygiene-disposables': {
     image: '/assets/images/product-section-product-2.webp',
-    imageAlt: 'Paper tissue rolls, commercial trash liners, plastic drums and hygiene supplies',
+    imageAlt: 'Wholesale paper tissue rolls, commercial trash liners, plastic drums and hygiene disposables Riyadh',
   },
   'cleaning-equipment-tools': {
     image: '/assets/images/product-section-product-3.webp',
-    imageAlt: 'Janitorial cleaning equipment, microfiber cloths and commercial tools',
+    imageAlt: 'Commercial janitorial cleaning equipment, microfiber cloths and maintenance tools wholesale Riyadh',
   },
   'safety-products': {
     image: '/assets/images/product-section-product-4.webp',
-    imageAlt: 'Roadway safety barricades, traffic cones and commercial waste containers',
+    imageAlt: 'Roadway safety barricades, traffic cones and heavy-duty waste containers wholesale Riyadh',
   },
   furniture: {
     image: '/assets/images/product-section-product-5.webp',
-    imageAlt: 'Plastic chairs, stools and tables for indoor and outdoor use',
+    imageAlt: 'Wholesale molded plastic chairs, stools, tables and utility containers in Riyadh, Saudi Arabia',
   },
 };
 

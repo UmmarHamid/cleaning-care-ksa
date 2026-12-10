@@ -15,7 +15,7 @@ export function ContactSection() {
       >
         <Image
           src='/assets/images/about-section-warehouse-exterior.webp'
-          alt='Cleaning Care warehouse exterior in Riyadh'
+          alt='Cleaning Care Trading Co. wholesale distribution warehouse exterior in Riyadh, Saudi Arabia'
           fill
           className='object-cover'
           unoptimized
