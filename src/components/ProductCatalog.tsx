@@ -28,8 +28,8 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: 'za', label: 'Z - A' },
 ];
 
-const DEFAULT_VISIBLE_COUNT = 8;
-const SHOW_MORE_STEP = 8;
+const DEFAULT_VISIBLE_COUNT = 9;
+const SHOW_MORE_STEP = 9;
 const MIN_VISIBLE_COUNT = 1;
 const MAX_VISIBLE_COUNT = 100;
 
