@@ -51,7 +51,7 @@ export function BrandLogo({
     >
       <Image
         src={logoSrc}
-        alt='Cleaning Care Trading Co.'
+        alt='Cleaning Care Trading Co. — Wholesale Cleaning & Hygiene Supplies Riyadh logo'
         width={resolvedWidth}
         height={resolvedHeight}
         priority={priority}

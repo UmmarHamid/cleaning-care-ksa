@@ -60,7 +60,6 @@ export interface CompanyData {
   phoneRaw: string;
   phoneTel: string;
   emailSales: string;
-  emailLegacy: string;
   googleMapsUrl: string;
   googleMapsEmbedUrl: string;
   stats: StatItem[];
@@ -104,7 +103,6 @@ export const COMPANY_DATA: CompanyData = {
   phoneRaw: CONTACT_PHONE.raw,
   phoneTel: CONTACT_PHONE.tel,
   emailSales: 'sales@cleaningcaretradingco.com',
-  emailLegacy: 'cleaningcaretradingest@gmail.com',
   googleMapsUrl:
     'https://maps.google.com/maps/search/Cleaning%20Care%20Trading%20Establishment/@24.624216079711914,46.742454528808594,17z?hl=en',
   // googleMapsEmbedUrl1:
@@ -145,7 +143,8 @@ export const COMPANY_DATA: CompanyData = {
     description:
       'Cleaning Care Trading Co. is a Riyadh-based B2B distributor specializing in cleaning materials, hygiene disposables, plastic drums & waste containers, and cleaning equipment & safety products, serving businesses across the Kingdom of Saudi Arabia.',
     image: '/assets/images/about-section-warehouse-exterior.webp',
-    imageAlt: 'Cleaning Care warehouse and distribution facility exterior',
+    imageAlt:
+      'Cleaning Care Trading Co. wholesale warehouse and distribution facility exterior in Riyadh',
   },
 
   strengths: [
@@ -241,7 +240,8 @@ export const COMPANY_DATA: CompanyData = {
       description:
         'Strategically located warehouses with bulk storage, organized racking and efficient distribution across Riyadh.',
       image: '/assets/images/about-section-warehouse-exterior.webp',
-      imageAlt: 'Cleaning Care fully equipped warehouse facility exterior',
+      imageAlt:
+        'Cleaning Care Trading Co. fully equipped Riyadh wholesale warehouse facility exterior',
       theme: 'red',
       features: [
         'Bulk palletized liquid and chemical storage zones',
@@ -255,7 +255,7 @@ export const COMPANY_DATA: CompanyData = {
       description:
         'Well-stocked retail outlets serving walk-in customers, contractors and small businesses with a wide range of cleaning and hygiene supplies.',
       image: '/assets/images/retail-store.webp',
-      imageAlt: 'Cleaning Care retail store in Riyadh',
+      imageAlt: 'Cleaning Care Trading Co. wholesale and retail cleaning supply store in Riyadh',
       theme: 'white',
       features: [
         'Immediate pickup for contractors and facility managers',
